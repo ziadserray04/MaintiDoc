@@ -1,0 +1,7 @@
+HelioNova (fictif) - Page 1
+Procédure de maintenance HN-B5
+1. Objet et périmètre
+Procédure de maintenance préventive du modèle HN-B5 (batterie). Document fictif. Elle s'adresse aux
+techniciens habilités et ne remplace ni la documentation du constructeur, ni les procédures de sécurité de
+l'entreprise.
+AVERTISSEMENT : toute intervention commence par la consignation décrite au chapitre 3.

@@ -1,0 +1,8 @@
+HelioNova (fictif) - Page 8
+8. Fiche d'enregistrement
+Date
+Technicien
+Mesures relevées
+Observations
+Critère de remplacement : en cas de code Critique répété, de connecteur brûlé ou de capacité inférieure à 80 %
+de la valeur nominale, mettre le HN-B5 hors service et contacter le SAV.

@@ -7,11 +7,11 @@ import re
 
 from qdrant_client import QdrantClient
 
-from app.schemas.answer import AnswerResponse, Citation
-from app.schemas.retrieval import SearchHit, UserContext
-from app.services.answer_generation.evidence import verify_support
-from app.services.retrieval.embeddings import Embedder, normalize
-from app.services.retrieval.index import CODE_RE, search
+from src.schemas.answer import AnswerResponse, Citation
+from src.schemas.retrieval import SearchHit, UserContext
+from src.reponse.evidence import verify_support
+from src.indexation.embeddings import Embedder, normalize
+from src.indexation.index import CODE_RE, search
 
 MODEL_RE = re.compile(r"\bhn[\s-]?([a-z]\d{1,3})\b", re.I)
 # Seuil de similarité cosinus PROPRE au backend `hashing` (à recalibrer avec un vrai modèle d'embeddings).

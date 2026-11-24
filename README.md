@@ -1,30 +1,55 @@
-# MAINTiDOC — Livrable 1 (SERRAY)
+# MAINTiDOC — Livrable 2 : RAG multimodal (SERRAY)
 
-Assistant agentique multimodal de documentation de maintenance — domaine : **solaire (onduleurs + batteries de stockage)**,
-marque fictive HelioNova. Équipe individuelle : SERRAY. Encadrante : Mme Mariam CHERRABI (EMSI-2026).
+Assistant de documentation de maintenance (onduleurs solaires + batteries de stockage, marque fictive HelioNova).
+Équipe individuelle SERRAY — module « IA générative multimodale » EMSI-2026. Ce dépôt contient le livrable 2 :
+**ingestion, recherche multimodale et contrôle d'accès**. Le livrable 1 est dans `livrable1/` et `corpus/`.
 
-## Contenu de l'archive
-| Élément | Description |
+## Installation (CPU, sans GPU)
+```bash
+git clone https://github.com/ziadserray04/MaintiDoc.git && cd MaintiDoc
+python -m venv .venv && source .venv/bin/activate          # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+sudo apt install tesseract-ocr tesseract-ocr-fra            # OCR des PDF scannés (Windows : installeur UB Mannheim + langue fra)
+cp .env.example .env                                         # aucune valeur secrète nécessaire en local
+```
+Qdrant : par défaut en mémoire (rien à lancer). Serveur réel : `docker compose up -d qdrant` puis `QDRANT_URL=http://localhost:6333` dans `.env`.
+
+## Commandes
+| Étape | Commande |
 |---|---|
-| `L1_MaintiDoc_SERRAY_Rapport.pdf` | Rapport (12 pages) : cadrage, corpus, architecture, flux et accès, risques, planning |
-| `L1_MaintiDoc_SERRAY_LienGitHub.txt` | URL du dépôt GitHub (une ligne) |
-| `L1_MaintiDoc_SERRAY_Corpus/inventaire.csv` | Inventaire : 50 lignes, 20 colonnes |
-| `L1_MaintiDoc_SERRAY_Corpus/prompts_corpus.md` | Prompts d'IA et analyse critique des erreurs |
-| `L1_MaintiDoc_SERRAY_Corpus/documents/famille_1` | 22 PDF — onduleurs |
-| `L1_MaintiDoc_SERRAY_Corpus/documents/famille_2` | 21 PDF — batteries |
-| `L1_MaintiDoc_SERRAY_Corpus/images/` | 7 photos de panneaux (comptées dans les 50 documents) |
+| Ingestion (PDF, OCR, tableaux, figures → PNG, photos) | `python scripts/ingest.py --corpus corpus/` |
+| Mise à jour des colonnes L2 de `corpus/inventaire.csv` | `python scripts/ingest.py --corpus corpus/ --update-inventory` |
+| API de recherche (`POST /search`) | `uvicorn src.recherche.api:app --port 8000` |
+| Page de test Streamlit | `streamlit run src/recherche/app_streamlit.py` |
+| Évaluation (20 questions, 2 configurations, Recall@5, MRR@10) | `python scripts/evaluer_recherche.py --embedding hashing --encoder colorgrid` |
+| Benchmark OCR et encodeurs image-texte | `python scripts/benchmark_outils.py` |
+| Tests, dont le contrôle d'accès | `pytest tests/` |
 
-## Corpus en bref
-50 documents (43 PDF + 7 photos), 100 % synthétiques, aucune licence tierce. Contient 2 PDF scannés, 2 situations
-contradictoires (bulletin vs manuel ; versions obsolètes), 1 document avec injection, 3 groupes d'accès
-(`grp_installateurs`, `grp_sav`, `grp_engineering`), 43 documents à éléments visuels. 15 autres photos de test existent
-dans le dépôt (`eval_images/`), hors corpus.
+Exemple d'appel : `curl -F user_id=karim.installateur -F "query=Que signifie le code E301 sur le HN-S8 ?" -F photo=@corpus/eval_images/photo_panneau_hns10.png http://localhost:8000/search`
 
-## Reproduire
-Le corpus est généré par `scripts/generate_corpus.py` du dépôt (`python -m scripts.generate_corpus`), puis validé par
-`corpus_inventory.check_inventory`. Pas de secret dans l'archive ; `.env` est ignoré par git.
+## Ce qui est indexé
+- **Texte** (PyMuPDF) : sections, **une ligne de tableau = un passage**, OCR Tesseract (français) pour les 2 PDF scannés, en-têtes/pieds de page retirés.
+- **Figures** : chaque légende « Figure N » → zone graphique exportée en PNG (`data/ingestion/figures/`), liée à son document et sa page.
+- **Photos** du corpus (7) : indexées comme images.
+- **Métadonnées** par passage (depuis `corpus/inventaire.csv`) : `document_id`, version, page, `element_id`, `element_type` (text, ocr, table, figure, image), modèle, famille, validité (version obsolète exclue par défaut), groupes d'accès.
+
+## Recherche
+Texte : BGE-M3 (dense). Images : encodeur image-texte CLIP multilingue (3 candidats comparés, voir `eval/benchmark_outils.csv`).
+Fusion des classements texte + image par RRF (k = 60). Une **photo** envoyée devient une requête visuelle (photo → figures proches).
+Résultat : top 5 avec document, page, type d'élément, extrait ou vignette, score. Pas de reranking.
+
+## Contrôle d'accès
+Utilisateurs fictifs dans `config/utilisateurs.yaml` (groupes `grp_installateurs`, `grp_sav`, `grp_engineering`). Le filtre sur `access_groups`
+est **dans la requête vectorielle** (avant toute récupération). L'ouverture d'un passage ou d'une image (`GET /element/{id}`, `/element/{id}/image`)
+est refusée sans droit, avec la même réponse qu'un élément inexistant. 9 tests : `pytest tests/test_acces.py`.
+
+## Modèles utilisés (versions) et temps d'indexation
+Voir la section « Mesures » ci-dessous (remplie à partir de `eval/resultats/`).
 
 ## Limites
-- Le prototype de recherche utilise des embeddings de test (sans GPU) ; BGE-M3, Qwen2.5-VL, Docker et les services réels
-  seront validés sur Google Colab (PC : 16 Go RAM, pas de GPU NVIDIA).
-- Les images sont dessinées par code. La relecture humaine du corpus a été faite par sondage (colonne `verifie_par`), en plus des contrôles automatiques ; elle n'est pas exhaustive.
+- **GPU** : le PC de développement n'a pas de GPU NVIDIA. Les modèles (BGE-M3, CLIP, EasyOCR, SigLIP 2) sont mesurés sur Google Colab (GPU T4) avec `notebooks/livrable2_colab.ipynb`. En local, les backends `hashing` (texte, non sémantique) et `colorgrid` (images, grille de couleurs) servent uniquement à tester la plomberie : leurs scores ne reflètent pas la qualité de recherche.
+- Corpus 100 % synthétique ; photos dessinées par code ; vérité terrain de l'OCR régénérée par le même générateur.
+- Docker (Qdrant serveur), PostgreSQL et MinIO : non validés dans cet environnement ; Qdrant en mémoire utilisé pour les mesures.
+
+## Structure
+`src/{ingestion,indexation,recherche,acces}` (+ `reponse`, `stockage`, `schemas`, `core` du livrable 1), `scripts/`, `tests/`, `eval/`, `docs/{diagrammes,veille}`, `config/`, `corpus/`.

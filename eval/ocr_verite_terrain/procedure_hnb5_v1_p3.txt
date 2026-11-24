@@ -1,0 +1,9 @@
+HelioNova (fictif) - Page 3
+3. Consignation
+Étape 1 : Prévenir les occupants et signaler l'intervention.
+Étape 2 : Ouvrir le disjoncteur AC de l'installation puis le sectionneur AC de l'appareil.
+Étape 3 : Ouvrir le sectionneur DC (côté panneaux ou batterie) et le verrouiller.
+Étape 4 : Attendre 5 minutes que les condensateurs se déchargent.
+Étape 5 : Vérifier l'absence de tension avec un appareil de mesure adapté.
+Étape 6 : Poser une étiquette de consignation nominative.
+AVERTISSEMENT : ne jamais retirer l'étiquette de consignation d'une autre personne.

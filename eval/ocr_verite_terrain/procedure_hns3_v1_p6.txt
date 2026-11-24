@@ -1,0 +1,11 @@
+HelioNova (fictif) - Page 6
+6. Mesures de contrôle
+Mesure
+Valeur attendue
+Instrument
+Résistance d'isolement
+supérieure à 500 kΩ
+Mégohmmètre
+Tension DC par chaîne
+inférieure à 550 V
+Multimètre

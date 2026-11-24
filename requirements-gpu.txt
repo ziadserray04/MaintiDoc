@@ -1,0 +1,6 @@
+# Modèles (GPU conseillé, ex. Colab T4) — installés EN PLUS de requirements.txt. torch est fourni par Colab.
+# Les versions réellement utilisées lors de la mesure sont enregistrées dans eval/resultats/versions.txt (pip freeze).
+sentence-transformers>=3.4
+transformers>=4.53
+open_clip_torch>=2.30
+easyocr>=1.7.2

@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from app.schemas.ingestion import DocumentMeta
-from app.services.ingestion.pipeline import ingest_corpus, ingest_pdf
+from src.schemas.ingestion import DocumentMeta
+from src.ingestion.pipeline import ingest_corpus, ingest_pdf
 from tests.corpus_paths import doc_path
 
 CORPUS = Path("data/samples/corpus")
@@ -89,7 +89,7 @@ def test_extracted_text_is_unicode_normalized():
 
 def test_ocr_keeps_french_accents_when_fra_is_installed(ingested):
     import json
-    from app.services.ingestion.pipeline import available_ocr_lang
+    from src.ingestion.pipeline import available_ocr_lang
     if available_ocr_lang() != "fra":
         pytest.skip("modèle OCR fra non installé")
     txt = " ".join(json.loads(l)["text"] for l in ingested["out"].read_text().splitlines()

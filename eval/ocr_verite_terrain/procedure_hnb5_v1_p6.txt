@@ -1,0 +1,11 @@
+HelioNova (fictif) - Page 6
+6. Mesures de contrôle
+Mesure
+Valeur attendue
+Instrument
+Température des cellules
+inférieure à 50 °C
+Thermomètre
+Écart entre cellules
+inférieur à 80 mV
+Affichage BMS

@@ -24,7 +24,7 @@ import pytest  # noqa: E402
 @pytest.fixture(scope="session")
 def ingested(tmp_path_factory):
     """Ingestion complète du corpus, exécutée une seule fois par session de tests."""
-    from app.services.ingestion.pipeline import ingest_corpus
+    from src.ingestion.pipeline import ingest_corpus
 
     d = tmp_path_factory.mktemp("ingested")
     out, state = d / "chunks.jsonl", d / "state.json"

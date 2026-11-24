@@ -21,3 +21,4 @@ class SearchHit(BaseModel):
     equipment_family: str | None
     validity_status: str
     score: float
+    image_path: str | None = None

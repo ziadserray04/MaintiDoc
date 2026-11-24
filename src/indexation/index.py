@@ -5,8 +5,8 @@ from pathlib import Path
 
 from qdrant_client import QdrantClient, models
 
-from app.schemas.retrieval import SearchHit, UserContext
-from app.services.retrieval.embeddings import Embedder
+from src.schemas.retrieval import SearchHit, UserContext
+from src.indexation.embeddings import Embedder
 
 INDEX_VERSION = "v1"
 CODE_RE = re.compile(r"\b[eb]\d{3}\b", re.I)   # codes d'erreur (E301, B101…)
@@ -63,3 +63,36 @@ def search(client: QdrantClient, embedder: Embedder, query: str, user: UserConte
         boost = CODE_BOOST if codes and any(re.search(rf"\b{c}\b", p.payload.get("text", ""), re.I) for c in codes) else 0.0
         hits.append(SearchHit(score=p.score + boost, **{k: p.payload.get(k) for k in SearchHit.model_fields if k != "score"}))
     return sorted(hits, key=lambda h: -h.score)[:top_k]
+
+
+def visual_collection_name(encoder) -> str:
+    return f"chunks_visual_{encoder.name}_{INDEX_VERSION}"
+
+
+def build_visual_index(chunks_jsonl: Path, root: Path, client: QdrantClient, encoder, batch: int = 32) -> int:
+    """Indexe chaque figure/photo (PNG exporté) ; la charge utile reprend les métadonnées et groupes d'accès."""
+    name = visual_collection_name(encoder)
+    if client.collection_exists(name):
+        client.delete_collection(name)
+    client.create_collection(name, vectors_config=models.VectorParams(size=encoder.dim, distance=models.Distance.COSINE))
+    rows = [json.loads(l) for l in chunks_jsonl.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [r for r in rows if r.get("image_path")]
+    for i in range(0, len(rows), batch):
+        part = rows[i:i + batch]
+        vecs = encoder.encode_images([root / r["image_path"] for r in part])
+        client.upsert(name, points=[models.PointStruct(id=i + j, vector=v, payload=r)
+                                    for j, (v, r) in enumerate(zip(vecs, part))])
+    return len(rows)
+
+
+def search_visual(client: QdrantClient, encoder, vector: list[float], user: UserContext, *, top_k: int = 10,
+                  include_obsolete: bool = False) -> list[SearchHit]:
+    """Recherche par image (ou texte encodé dans l'espace CLIP) avec filtre d'accès AVANT la recherche."""
+    if not user.groups:
+        return []
+    must = [models.FieldCondition(key="access_groups", match=models.MatchAny(any=user.groups))]
+    if not include_obsolete:
+        must.append(models.FieldCondition(key="validity_status", match=models.MatchValue(value="valid")))
+    res = client.query_points(visual_collection_name(encoder), query=vector, query_filter=models.Filter(must=must),
+                              limit=top_k, with_payload=True).points
+    return [SearchHit(score=p.score, **{k: p.payload.get(k) for k in SearchHit.model_fields if k != "score"}) for p in res]

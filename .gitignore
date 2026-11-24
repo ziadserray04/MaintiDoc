@@ -10,3 +10,9 @@ data/private/
 data/samples/corpus/
 data/samples/corpus_enrichi/
 .pytest_cache/
+
+# Livrable 2 : sorties régénérables
+data/ingestion/
+data/qdrant/
+eval/resultats/__pycache__/
+*.log

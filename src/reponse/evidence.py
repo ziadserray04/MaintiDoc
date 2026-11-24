@@ -3,7 +3,7 @@ import re
 
 from pydantic import BaseModel
 
-from app.services.retrieval.embeddings import normalize
+from src.indexation.embeddings import normalize
 
 NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
 STOP = {"pour", "dans", "avec", "sans", "cette", "sont", "peut", "elle", "leur", "plus", "mais", "tout", "tous"}

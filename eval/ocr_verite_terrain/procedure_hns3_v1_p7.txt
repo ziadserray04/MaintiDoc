@@ -1,0 +1,6 @@
+HelioNova (fictif) - Page 7
+7. Remise en service
+Étape 1 : Retirer l'étiquette de consignation.
+Étape 2 : Fermer le sectionneur DC puis le sectionneur AC.
+Étape 3 : Attendre le démarrage : voyant vert clignotant puis fixe.
+Étape 4 : Vérifier l'absence de code pendant 10 minutes.

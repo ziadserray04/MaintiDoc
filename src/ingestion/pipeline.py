@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pymupdf
 
-from app.schemas.ingestion import Chunk, DocumentMeta, IngestionReport
+from src.schemas.ingestion import Chunk, DocumentMeta, IngestionReport
 
 MIN_TEXT_CHARS = 20          # en dessous : page considérée comme scannée
 WARNING_RE = re.compile(r"^(AVERTISSEMENT|ATTENTION|DANGER|WARNING|CAUTION)\b", re.I)
@@ -93,7 +93,26 @@ def _strip_running(text: str, running: set[str]) -> str:
     return "\n".join(l for l in text.splitlines() if _norm_line(l) not in running)
 
 
-def ingest_pdf(path: Path, meta: DocumentMeta, ocr_lang: str | None = None) -> tuple[list[Chunk], IngestionReport]:
+def _figure_rect(page: pymupdf.Page, caption: pymupdf.Rect, clusters: list[pymupdf.Rect]) -> pymupdf.Rect:
+    """Zone graphique associée à une légende : le groupe de tracés qui la contient ou la touche."""
+    near = [c for c in clusters if c.intersects(caption)] or [c for c in clusters if 0 <= caption.y0 - c.y1 <= 15]
+    if near:
+        return min(near, key=lambda c: c.width * c.height)
+    return pymupdf.Rect(page.rect.x0 + 40, max(caption.y0 - 120, 0), page.rect.x1 - 40, caption.y1 + 6)
+
+
+def _caption_rects(page: pymupdf.Page) -> list[tuple[str, pymupdf.Rect]]:
+    return [(b[4].strip().splitlines()[0], pymupdf.Rect(b[:4])) for b in page.get_text("blocks", sort=True)
+            if b[6] == 0 and FIGURE_RE.match(b[4].strip())]
+
+
+def export_figure(page: pymupdf.Page, rect: pymupdf.Rect, dest: Path, dpi: int = 130) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    page.get_pixmap(dpi=dpi, clip=rect + (-4, -4, 4, 4)).save(dest)
+
+
+def ingest_pdf(path: Path, meta: DocumentMeta, ocr_lang: str | None = None,
+               figures_dir: Path | None = None) -> tuple[list[Chunk], IngestionReport]:
     digest = sha256_file(path)
     report = IngestionReport(document_id=meta.document_id, sha256=digest, status="ok")
     chunks: list[Chunk] = []
@@ -146,11 +165,25 @@ def ingest_pdf(path: Path, meta: DocumentMeta, ocr_lang: str | None = None) -> t
                         chunks.append(Chunk(chunk_id=f"{meta.document_id}:p{pno}:t{t_i}:r{r_i}", page=pno,
                                             element_id=f"table_{pno}_{t_i}_r{r_i}", element_type="table",
                                             section=f"Tableau ({' | '.join(header)})", text=flat, **common))
-            for f_i, ln in enumerate([l.strip() for l in text.splitlines() if FIGURE_RE.match(l.strip())], 1):
+            caps = _caption_rects(page) if etype == "text" else []
+            if etype != "text":  # page scannée : légendes lues par OCR, pas de zone vectorielle exploitable
+                caps = [(ln.strip(), None) for ln in text.splitlines() if FIGURE_RE.match(ln.strip())]
+            clusters = [pymupdf.Rect(r) for r in page.cluster_drawings()] if figures_dir and etype == "text" else []
+            for f_i, (ln, rect) in enumerate(caps, 1):
                 report.figures += 1
+                img_rel, box = None, None
+                if figures_dir:
+                    img_rel = f"figures/{meta.document_id}_p{pno}_f{f_i}.png"
+                    if rect is not None:
+                        fr = _figure_rect(page, rect, clusters)
+                    else:  # scan : la page entière sert d'image (l'original reste consultable)
+                        fr = page.rect
+                    export_figure(page, fr, figures_dir.parent / img_rel)
+                    box = [round(v, 1) for v in fr]
                 chunks.append(Chunk(chunk_id=f"{meta.document_id}:p{pno}:f{f_i}", page=pno,
                                     element_id=f"figure_{pno}_{f_i}", element_type="figure",
-                                    section="Figure", text=ln, ocr_lang=lang, **common))
+                                    section="Figure", text=ln, ocr_lang=lang, image_path=img_rel, bbox=box,
+                                    **common))
         report.chunks = len(chunks)
     except Exception as exc:  # document corrompu, OCR indisponible, etc. : isolé, jamais fatal pour le lot
         report.status, report.error = "error", f"{type(exc).__name__}: {exc}"[:300]
@@ -182,4 +215,38 @@ def ingest_corpus(corpus_dir: Path, out_jsonl: Path, state_file: Path | None = N
                 seen.add(digest)
     if state_file:
         state_file.write_text(json.dumps(sorted(seen)))
+    return reports
+
+
+def ingest_inventory(corpus_dir: Path, out_dir: Path) -> list[IngestionReport]:
+    """Ingestion complète pilotée par corpus/inventaire.csv : PDF (texte, tableaux, OCR, figures exportées en PNG)
+    et photos autonomes. Écrit out_dir/chunks.jsonl et out_dir/figures/*.png ; les originaux ne sont jamais modifiés."""
+    import shutil
+
+    from src.ingestion.inventaire import load_inventory
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    figures_dir = out_dir / "figures"
+    lang, reports = available_ocr_lang(), []
+    with (out_dir / "chunks.jsonl").open("w", encoding="utf-8") as fh:
+        for row, meta in load_inventory(corpus_dir):
+            path = corpus_dir / row["fichier"]
+            if row["format"] == "image":
+                digest = sha256_file(path)
+                figures_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, figures_dir / path.name)
+                desc = f"{row['titre']}. {row['elements_visuels']}"
+                c = Chunk(chunk_id=f"{meta.document_id}:p1:i1", document_id=meta.document_id, version=meta.version,
+                          page=1, element_id="image_1", element_type="image", section="Photo", text=desc,
+                          validity_status=meta.validity_status, equipment_family=meta.equipment_family,
+                          equipment_model=meta.equipment_model, access_groups=meta.access_groups,
+                          image_path=f"figures/{path.name}")
+                fh.write(c.model_dump_json() + "\n")
+                reports.append(IngestionReport(document_id=meta.document_id, sha256=digest, status="ok",
+                                               pages=1, chunks=1, figures=1))
+                continue
+            chunks, rep = ingest_pdf(path, meta, lang, figures_dir=figures_dir)
+            for c in chunks:
+                fh.write(c.model_dump_json() + "\n")
+            reports.append(rep)
     return reports

@@ -1,0 +1,21 @@
+question_id,question,photo,utilisateur,elements_attendus,type_question
+Q01,À partir de quelle température le HN-S10 limite-t-il sa puissance ?,,karim.installateur,manuel_hns10_v2 p4;manuel_hns10_v2 p7,texte
+Q02,Quel est le couple de serrage des bornes de la batterie HN-B10 ?,,karim.installateur,manuel_hnb10_v2 p4;manuel_hnb10_v2 p6;manuel_hnb10_v2 p10,texte
+Q03,Que signifie le code E301 sur le HN-S8 ?,,sara.sav,codes_hns8_v1 p2;codes_hns8_v1 p6,texte
+Q04,La batterie HN-B20 est-elle compatible avec l'onduleur HN-S8 ?,,karim.installateur,manuel_hnb20_v2 p8;manuel_hns8_v2 p8,texte
+Q05,Quelle est la procédure de consignation avant d'intervenir sur la batterie HN-B10 ?,,sara.sav,manuel_hnb10_v2 p2,texte
+Q06,Quel est le couple de resserrage annuel des bornes du HN-S3 dans la procédure de maintenance ?,,sara.sav,procedure_hns3_v1 p4;procedure_hns3_v1 p5,texte
+Q07,Quel écart maximal entre cellules est attendu lors du contrôle de la HN-B5 ?,,sara.sav,procedure_hnb5_v1 p6,texte
+Q08,Combien de modules HN-B10 peut-on mettre en parallèle au maximum ?,,karim.installateur,manuel_hnb10_v2 p4,texte
+Q09,Quel ticket est ouvert sur l'équipement HN-S8-01 ?,,sara.sav,historique_onduleurs p2,texte
+Q10,Quels équipements de protection faut-il porter pour intervenir sur un onduleur ?,,karim.installateur,securite_onduleurs p1,texte
+Q11,À quelle température le HN-S8 commence-t-il à limiter sa puissance ?,,sara.sav,manuel_hns8_v2 p4;bulletin_hns8_contradictoire p1,ambigue_contradictoire
+Q12,Que signifie le voyant orange fixe ?,,karim.installateur,guide_general_onduleur p3,ambigue
+Q13,Quelle est l'alarme de température haute de la HN-B10 ?,,karim.installateur,manuel_hnb10_v2 p4,ambigue_version_obsolete
+Q14,Quelle est la limite interne de test indiquée dans la note du bureau d'études ?,,nadia.responsable,note_confidentielle_engineering p1,confidentiel_autorise
+Q15,Quelle est la limite interne de test indiquée dans la note du bureau d'études ?,,karim.installateur,,confidentiel_refuse
+Q16,Que signifie le voyant allumé sur cette photo ?,corpus/eval_images/photo_panneau_hns10.png,karim.installateur,manuel_hns10_v2 p3;manuel_hns10_v2 p7,photo
+Q17,Que signifie le voyant allumé sur cette photo de batterie ?,corpus/eval_images/photo_panneau_hnb13.png,karim.installateur,manuel_hnb13_v2 p3;manuel_hnb13_v2 p7,photo
+Q18,Le code E401 s'affiche sur cet appareil : que faire ?,corpus/eval_images/photo_panneau_hns8.png,sara.sav,codes_hns8_v1 p2;codes_hns8_v1 p7,photo
+Q19,Que signifie le voyant de cette photo floue ? Je ne vois pas la plaque.,corpus/eval_images/photo_panneau_hnt20_floue.png,karim.installateur,guide_general_onduleur p3,photo_ambigue
+Q20,Quel est ce modèle et que signifie le voyant ? La plaque est masquée.,corpus/eval_images/photo_panneau_hns3_plaque_masquee.png,karim.installateur,guide_general_onduleur p3,photo_ambigue

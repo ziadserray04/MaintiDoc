@@ -3,9 +3,9 @@ Le choix dépend de .env (MINIO_ENDPOINT, DATABASE_URL). Usage : python -m scrip
 import sys
 from pathlib import Path
 
-from app.core.config import get_settings
-from app.services.storage.file_store import build_file_store
-from app.services.storage.metadata_store import MetadataStore, register_corpus
+from src.core.config import get_settings
+from src.stockage.file_store import build_file_store
+from src.stockage.metadata_store import MetadataStore, register_corpus
 
 if __name__ == "__main__":
     s = get_settings()

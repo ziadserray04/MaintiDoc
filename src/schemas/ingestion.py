@@ -3,7 +3,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-ElementType = Literal["text", "ocr", "table", "figure"]
+ElementType = Literal["text", "ocr", "table", "figure", "image"]
 
 
 class DocumentMeta(BaseModel):
@@ -34,6 +34,8 @@ class Chunk(BaseModel):
     equipment_model: str | None = None
     access_groups: list[str] = Field(default_factory=list)
     ocr_lang: str | None = None
+    image_path: str | None = None   # figure/photo exportée en PNG (relative au dossier de sortie)
+    bbox: list[float] | None = None  # zone de la figure sur la page (points PDF)
 
     @field_validator("text", "section")
     @classmethod

@@ -8,12 +8,12 @@ from pathlib import Path
 
 from qdrant_client import QdrantClient
 
-from app.core.config import get_settings
-from app.schemas.retrieval import UserContext
-from app.services.answer_generation.answer import answer_question
-from app.services.ingestion.pipeline import ingest_corpus
-from app.services.retrieval.embeddings import get_embedder
-from app.services.retrieval.index import build_index, known_models
+from src.core.config import get_settings
+from src.schemas.retrieval import UserContext
+from src.reponse.answer import answer_question
+from src.ingestion.pipeline import ingest_corpus
+from src.indexation.embeddings import get_embedder
+from src.indexation.index import build_index, known_models
 
 CORPUS = Path("data/samples/corpus")
 

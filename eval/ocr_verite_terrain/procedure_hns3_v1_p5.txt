@@ -1,0 +1,11 @@
+HelioNova (fictif) - Page 5
+5. Étapes de maintenance
+Étape 1 : Inspecter le boîtier : fissures, traces de chaleur, humidité, corrosion.
+Étape 2 : Nettoyer les grilles de ventilation ; la limitation de puissance débute à 60 °C.
+Étape 3 : Resserrer les bornes au couple de 2.0 N.m, en tirant légèrement sur chaque câble.
+Étape 4 : Contrôler l'état des câbles et des connecteurs (isolant, traces d'échauffement).
+Étape 5 : Contrôler les voyants et l'absence de code d'erreur actif.
+Étape 6 : Relever la version du firmware ; mettre à jour si une version plus récente est publiée.
+Étape 7 : Contrôler la communication HNBus avec l'équipement associé.
+AVERTISSEMENT : si un connecteur est brûlé ou déformé, ne pas le réutiliser ; le remplacer par une pièce
+d'origine.

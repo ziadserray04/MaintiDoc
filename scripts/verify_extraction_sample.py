@@ -17,7 +17,7 @@ from pathlib import Path
 import pymupdf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from app.services.ingestion.pipeline import available_ocr_lang, ingest_corpus  # noqa: E402
+from src.ingestion.pipeline import available_ocr_lang, ingest_corpus  # noqa: E402
 
 CORPUS = Path("data/samples/corpus")
 SEED, N_TABLE, N_FIG = 7, 60, 30

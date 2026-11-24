@@ -7,12 +7,12 @@ import pytest
 from pydantic import ValidationError
 from qdrant_client import QdrantClient
 
-from app.schemas.answer import AnswerResponse
-from app.schemas.retrieval import UserContext
-from app.services.answer_generation.answer import answer_question
-from app.services.answer_generation.evidence import verify_support
-from app.services.retrieval.embeddings import get_embedder
-from app.services.retrieval.index import build_index, known_models, search
+from src.schemas.answer import AnswerResponse
+from src.schemas.retrieval import UserContext
+from src.reponse.answer import answer_question
+from src.reponse.evidence import verify_support
+from src.indexation.embeddings import get_embedder
+from src.indexation.index import build_index, known_models, search
 
 CORPUS = Path("data/samples/corpus")
 pytestmark = pytest.mark.skipif(not (CORPUS / "facts.json").exists(), reason="corpus non généré")

@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 
 from tests.corpus_paths import doc_path
-from app.services.storage.file_store import LocalFileStore, MinioFileStore, build_file_store
-from app.services.storage.metadata_store import MetadataStore, register_corpus
+from src.stockage.file_store import LocalFileStore, MinioFileStore, build_file_store
+from src.stockage.metadata_store import MetadataStore, register_corpus
 
 CORPUS = Path("data/samples/corpus")
 pytestmark = pytest.mark.skipif(not (CORPUS / "manifest.json").exists(), reason="corpus non généré")

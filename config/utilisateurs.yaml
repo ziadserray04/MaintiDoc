@@ -1,0 +1,15 @@
+# Utilisateurs fictifs et groupes d'accès (identité vérifiée côté serveur : jamais lue depuis la requête).
+# Les groupes correspondent à la colonne groupe_acces de corpus/inventaire.csv.
+utilisateurs:
+  - id: karim.installateur
+    nom: Karim (installateur)
+    groupes: [grp_installateurs]
+  - id: sara.sav
+    nom: Sara (technicienne SAV)
+    groupes: [grp_sav]
+  - id: nadia.responsable
+    nom: Nadia (responsable technique)
+    groupes: [grp_sav, grp_engineering]
+  - id: externe.sans_droit
+    nom: Visiteur externe
+    groupes: []
