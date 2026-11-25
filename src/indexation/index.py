@@ -86,13 +86,17 @@ def build_visual_index(chunks_jsonl: Path, root: Path, client: QdrantClient, enc
 
 
 def search_visual(client: QdrantClient, encoder, vector: list[float], user: UserContext, *, top_k: int = 10,
-                  include_obsolete: bool = False) -> list[SearchHit]:
+                  include_obsolete: bool = False, equipment_model: str | None = None) -> list[SearchHit]:
     """Recherche par image (ou texte encodé dans l'espace CLIP) avec filtre d'accès AVANT la recherche."""
     if not user.groups:
         return []
     must = [models.FieldCondition(key="access_groups", match=models.MatchAny(any=user.groups))]
     if not include_obsolete:
         must.append(models.FieldCondition(key="validity_status", match=models.MatchValue(value="valid")))
+    if equipment_model:
+        must.append(models.Filter(should=[
+            models.FieldCondition(key="equipment_model", match=models.MatchValue(value=equipment_model)),
+            models.IsNullCondition(is_null=models.PayloadField(key="equipment_model"))]))
     res = client.query_points(visual_collection_name(encoder), query=vector, query_filter=models.Filter(must=must),
                               limit=top_k, with_payload=True).points
     return [SearchHit(score=p.score, **{k: p.payload.get(k) for k in SearchHit.model_fields if k != "score"}) for p in res]

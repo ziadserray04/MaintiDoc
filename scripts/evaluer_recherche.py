@@ -13,7 +13,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.recherche.service import SearchService  # noqa: E402
 
-CONFIGS = {"texte_seul": dict(mode="texte", use_photo=False), "texte_plus_images": dict(mode="fusion", use_photo=True)}
+CONFIGS = {"texte_seul": dict(mode="texte", use_photo=False, w=1.0),
+           "texte_plus_images": dict(mode="fusion", use_photo=True, w=1.0),
+           # variante testée APRES lecture des échecs (non indépendante) : le texte compte 3 fois plus que chaque liste visuelle
+           "texte_plus_images_pondere_3_1": dict(mode="fusion", use_photo=True, w=3.0),
+           # corrections décidées après l'analyse des échecs : filtre modèle, canal image conditionnel, OCR de la photo
+           "texte_plus_images_corrige": dict(mode="fusion_cond", use_photo=True, w=1.0)}
 FORBIDDEN_DOC = "note_confidentielle_engineering"
 
 
@@ -43,7 +48,7 @@ def main() -> None:
         refus_ok = refus_n = 0
         for q in qs:
             photo = Path(q["photo"]).read_bytes() if (cfg["use_photo"] and q["photo"]) else None
-            hits = svc.search(q["utilisateur"], q["question"], photo, cfg["mode"], top_k=30)
+            hits = svc.search(q["utilisateur"], q["question"], photo, cfg["mode"], top_k=30, text_weight=cfg["w"])
             ranked = ranked_elements(hits)
             expected = [e for e in q["elements_attendus"].split(";") if e]
             if q["type_question"] == "confidentiel_refuse":

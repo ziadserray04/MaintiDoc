@@ -30,7 +30,8 @@ class SearchService:
             self.n_visual = build_visual_index(self.dir / "chunks.jsonl", self.dir, self.client, self.encoder)
             self.t_visual = round(time.time() - t0, 1)
 
-    def search(self, user_id: str, query: str = "", photo: bytes | None = None, mode: str = "fusion", top_k: int = 5):
+    def search(self, user_id: str, query: str = "", photo: bytes | None = None, mode: str = "fusion", top_k: int = 5,
+               text_weight: float = 1.0):
         user = get_user(user_id)
         tmp = None
         if photo:
@@ -39,7 +40,7 @@ class SearchService:
             tmp = Path(fh.name)
         try:
             return search_multimodal(self.client, self.embedder, self.encoder, user, query=query, photo=tmp,
-                                     mode=mode, top_k=top_k)
+                                     mode=mode, top_k=top_k, text_weight=text_weight)
         finally:
             if tmp:
                 tmp.unlink(missing_ok=True)

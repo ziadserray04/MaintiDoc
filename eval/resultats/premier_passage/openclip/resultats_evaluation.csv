@@ -1,0 +1,41 @@
+question_id,config,hit_at_5,rang_premier_attendu,recall_at_5,rr_at_10,top5
+Q01,texte_seul,1,1,1.0,1.0,manuel_hns10_v2 p4 | manuel_hns10_v2 p6 | manuel_hns10_v2 p7 | manuel_hns10_v2 p3 | manuel_hns10_v2 p9
+Q02,texte_seul,1,1,0.667,1.0,manuel_hnb10_v2 p4 | manuel_hns10_v2 p4 | manuel_hnb20_v2 p4 | manuel_hnb30_v2 p4 | manuel_hnb10_v2 p10
+Q03,texte_seul,1,2,1.0,0.5,manuel_hns8_v2 p9 | codes_hns8_v1 p2 | codes_hns8_v1 p6 | manuel_hns3_v2 p9 | manuel_hns5_v2 p9
+Q04,texte_seul,1,1,1.0,1.0,manuel_hns8_v2 p8 | manuel_hnt20_v2 p8 | manuel_hns10_v2 p8 | manuel_hnb20_v2 p8 | manuel_hns5_v2 p8
+Q05,texte_seul,1,1,1.0,1.0,manuel_hnb10_v2 p2 | manuel_hnb30_v2 p2 | manuel_hnb20_v2 p2 | manuel_hnb13_v2 p2 | manuel_hnb15_v2 p2
+Q06,texte_seul,1,2,0.5,0.5,manuel_hns3_v2 p10 | procedure_hns3_v1 p4 | manuel_hns5_v2 p10 | procedure_hnt15_v1 p4 | manuel_hns6_v2 p10
+Q07,texte_seul,0,7,0.0,0.143,manuel_hnb5_v2 p4 | codes_hnb5_v1 p6 | manuel_hnb15_v2 p4 | manuel_hnb5_v2 p9 | manuel_hnb5_v2 p3
+Q08,texte_seul,1,1,1.0,1.0,manuel_hnb10_v2 p4 | manuel_hnb20_v2 p4 | manuel_hnb30_v2 p4 | manuel_hnb13_v2 p4 | manuel_hnb15_v2 p4
+Q09,texte_seul,1,1,1.0,1.0,historique_onduleurs p2 | manuel_hns8_v2 p8 | manuel_hns8_v2 p3 | historique_batteries p2 | manuel_hns8_v2 p1
+Q10,texte_seul,0,8,0.0,0.125,manuel_hns8_v2 p2 | manuel_hns10_v2 p2 | manuel_hnt20_v2 p2 | manuel_hnt15_v2 p2 | manuel_hns6_v2 p2
+Q11,texte_seul,1,1,1.0,1.0,manuel_hns8_v2 p4 | bulletin_hns8_contradictoire p1 | manuel_hns8_v2 p7 | manuel_hns8_v2 p6 | manuel_hns8_v2 p9
+Q12,texte_seul,0,,0.0,0.0,manuel_hns10_v2 p7 | manuel_hns8_v2 p7 | manuel_hnt20_v2 p7 | manuel_hnt15_v2 p7 | manuel_hns5_v2 p7
+Q13,texte_seul,1,1,1.0,1.0,manuel_hnb10_v2 p4 | manuel_hnb10_v2 p5 | manuel_hnb20_v2 p4 | manuel_hnb30_v2 p4 | manuel_hnb13_v2 p4
+Q14,texte_seul,1,1,1.0,1.0,note_confidentielle_engineering p1 | codes_hnt15_v1 p10 | codes_hns10_v1 p10 | codes_hns5_v1 p10 | codes_hns8_v1 p10
+Q15,texte_seul,OK(aucun doc interdit),,,,codes_hnt15_v1 p10 | codes_hns10_v1 p10 | codes_hns5_v1 p10 | codes_hns8_v1 p10 | procedure_hnb20_v1 p6
+Q16,texte_seul,1,4,0.5,0.25,manuel_hns8_v2 p7 | manuel_hns5_v2 p7 | manuel_hns6_v2 p7 | manuel_hns10_v2 p7 | manuel_hnt20_v2 p7
+Q17,texte_seul,1,3,0.5,0.333,manuel_hnb30_v2 p7 | manuel_hnb7_v2 p7 | manuel_hnb13_v2 p7 | manuel_hnb5_v2 p7 | manuel_hnb20_v2 p7
+Q18,texte_seul,1,1,1.0,1.0,codes_hns8_v1 p7 | codes_hnt20_v1 p7 | codes_hns10_v1 p7 | codes_hns5_v1 p7 | codes_hns8_v1 p2
+Q19,texte_seul,0,,0.0,0.0,manuel_hnt15_v2 p7 | manuel_hns6_v2 p7 | manuel_hns8_v2 p7 | manuel_hnb15_v2 p7 | manuel_hnb7_v2 p7
+Q20,texte_seul,1,2,1.0,0.5,guide_general_batterie p3 | guide_general_onduleur p3 | manuel_hnt15_v2 p7 | manuel_hns6_v2 p7 | manuel_hns5_v2 p7
+Q01,texte_plus_images,1,1,1.0,1.0,manuel_hns10_v2 p4 | manuel_hns10_v2 p3 | manuel_hns10_v2 p6 | manuel_hns10_v2 p7 | manuel_hnb30_v2 p7
+Q02,texte_plus_images,1,1,0.333,1.0,manuel_hnb10_v2 p4 | manuel_hnb30_v2 p7 | manuel_hns10_v2 p4 | manuel_hnb30_v2 p3 | manuel_hnb20_v2 p4
+Q03,texte_plus_images,1,3,1.0,0.333,manuel_hns8_v2 p9 | manuel_hns10_v2 p3 | codes_hns8_v1 p2 | manuel_hns10_v2 p7 | codes_hns8_v1 p6
+Q04,texte_plus_images,1,1,0.5,1.0,manuel_hns8_v2 p8 | photo_panneau_hnb30_sombre p1 | manuel_hnt20_v2 p8 | photo_panneau_hnb10 p1 | manuel_hns10_v2 p8
+Q05,texte_plus_images,1,1,1.0,1.0,manuel_hnb10_v2 p2 | manuel_hnb30_v2 p3 | manuel_hnb30_v2 p2 | manuel_hnb30_v2 p7 | manuel_hnb20_v2 p2
+Q06,texte_plus_images,1,3,0.5,0.333,manuel_hns3_v2 p10 | manuel_hns3_v2 p3 | procedure_hns3_v1 p4 | manuel_hns3_v2 p7 | manuel_hns5_v2 p10
+Q07,texte_plus_images,0,12,0.0,0.0,manuel_hnb5_v2 p4 | manuel_hns3_v2 p3 | codes_hnb5_v1 p6 | manuel_hns3_v2 p7 | manuel_hnb15_v2 p4
+Q08,texte_plus_images,1,1,1.0,1.0,manuel_hnb10_v2 p4 | manuel_hnb30_v2 p7 | manuel_hnb20_v2 p4 | manuel_hnb30_v2 p3 | manuel_hnb30_v2 p4
+Q09,texte_plus_images,1,1,1.0,1.0,historique_onduleurs p2 | manuel_hns3_v2 p3 | manuel_hns8_v2 p8 | manuel_hns3_v2 p7 | manuel_hns8_v2 p3
+Q10,texte_plus_images,0,15,0.0,0.0,manuel_hns8_v2 p2 | photo_panneau_hns5_plaque_masquee p1 | manuel_hns10_v2 p2 | photo_panneau_hnb10_plaque_masquee p1 | manuel_hnt20_v2 p2
+Q11,texte_plus_images,1,1,1.0,1.0,manuel_hns8_v2 p4 | manuel_hns3_v2 p3 | bulletin_hns8_contradictoire p1 | manuel_hns3_v2 p7 | manuel_hns8_v2 p7
+Q12,texte_plus_images,0,,0.0,0.0,manuel_hns10_v2 p7 | manuel_hnb15_v2 p7 | manuel_hns8_v2 p7 | manuel_hnt15_v2 p3 | manuel_hnt20_v2 p7
+Q13,texte_plus_images,1,1,1.0,1.0,manuel_hnb10_v2 p4 | photo_panneau_hnb10 p1 | manuel_hnb10_v2 p5 | manuel_hnb30_v2 p7 | manuel_hnb20_v2 p4
+Q14,texte_plus_images,1,1,1.0,1.0,note_confidentielle_engineering p1 | manuel_hnt15_v2 p7 | codes_hnt15_v1 p10 | manuel_hnt15_v2 p3 | codes_hns10_v1 p10
+Q15,texte_plus_images,OK(aucun doc interdit),,,,codes_hnt15_v1 p10 | manuel_hnt15_v2 p7 | codes_hns10_v1 p10 | manuel_hnt15_v2 p3 | codes_hns5_v1 p10
+Q16,texte_plus_images,0,22,0.0,0.0,photo_panneau_hns5_plaque_masquee p1 | manuel_hnb30_v2 p7 | manuel_hns3_v2 p7 | manuel_hnb10_v2 p7 | manuel_hnt20_v2 p3
+Q17,texte_plus_images,1,3,0.5,0.333,photo_panneau_hnb30_sombre p1 | photo_panneau_hns5_plaque_masquee p1 | manuel_hnb13_v2 p7 | manuel_hnb15_v2 p7 | manuel_hnb15_v2 p3
+Q18,texte_plus_images,0,28,0.0,0.0,photo_panneau_hnt15 p1 | photo_panneau_hns5_plaque_masquee p1 | photo_panneau_hns5 p1 | manuel_hns10_v2 p7 | manuel_hns10_v2 p3
+Q19,texte_plus_images,0,,0.0,0.0,manuel_hnb30_v2 p3 | manuel_hnb15_v2 p3 | manuel_hnb20_v2 p3 | manuel_hnb10_v2 p3 | manuel_hnb7_v2 p3
+Q20,texte_plus_images,0,16,0.0,0.0,photo_panneau_hns5_plaque_masquee p1 | photo_panneau_hnb10_plaque_masquee p1 | manuel_hnb13_v2 p7 | manuel_hnb13_v2 p3 | manuel_hnb30_v2 p3

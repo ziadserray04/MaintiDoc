@@ -112,3 +112,12 @@ def test_document_confidentiel_reel_du_corpus_ingere_avec_son_groupe():
     row, meta = next(x for x in load_inventory(corpus) if x[1].document_id == "note_confidentielle_engineering")
     chunks, _ = ingest_pdf(corpus / row["fichier"], meta)
     assert chunks and all(c.access_groups == ["grp_engineering"] for c in chunks)
+
+
+def test_mode_fusion_cond_respecte_aussi_le_filtre_d_acces(svc, tmp_path):
+    green = tmp_path / "g.png"
+    Image.new("RGB", (64, 64), (30, 200, 30)).save(green)
+    q = "note confidentielle engineering code 1234 voyant schéma"
+    hits = svc.search("karim.installateur", q, green.read_bytes(), mode="fusion_cond", top_k=10)
+    assert not {"doc_eng", "fig_eng"} & docs(hits)
+    assert {"doc_eng", "fig_eng"} & docs(svc.search("nadia.responsable", q, green.read_bytes(), mode="fusion_cond", top_k=10))

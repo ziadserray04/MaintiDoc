@@ -1,0 +1,24 @@
+{
+  "texte_seul": {
+    "questions_notees": 19,
+    "hit_at_5": 0.789,
+    "recall_at_5": 0.693,
+    "mrr_at_10": 0.65,
+    "acces_refuse_sans_fuite": "1/1"
+  },
+  "texte_plus_images": {
+    "questions_notees": 19,
+    "hit_at_5": 0.684,
+    "recall_at_5": 0.57,
+    "mrr_at_10": 0.575,
+    "acces_refuse_sans_fuite": "1/1"
+  },
+  "_modeles": {
+    "embedding": "bge-m3",
+    "encodeur_image": "siglip2-base",
+    "indexation_texte_s": 9.2,
+    "elements_texte": 2199,
+    "indexation_images_s": 1.2,
+    "elements_images": 55
+  }
+}
