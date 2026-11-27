@@ -1,0 +1,13 @@
+flowchart LR
+  C[corpus/ + inventaire.csv] --> I[scripts/ingest.py<br/>PyMuPDF, tableaux, OCR Tesseract,<br/>figures en PNG, photos]
+  I --> J[(chunks.jsonl<br/>+ figures/*.png)]
+  J --> T[Index texte<br/>BGE-M3 dense<br/>Qdrant]
+  J --> V[Index images<br/>SigLIP 2<br/>Qdrant]
+  Q[Question texte<br/>+ photo optionnelle] --> U{Utilisateur<br/>config/utilisateurs.yaml}
+  U -->|groupes| F[Filtre d'accès<br/>dans la requête]
+  F --> T
+  F --> V
+  T --> R[Fusion RRF]
+  V --> R
+  R --> K[Top 5 : document, page,<br/>type, extrait/vignette, score]
+  K --> O[Ouverture page / image<br/>refusée sans droit]

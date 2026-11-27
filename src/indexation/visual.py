@@ -108,6 +108,7 @@ class SigLip2Encoder:
             for i in range(0, len(paths), 16):
                 inp = self.proc(images=[Image.open(p).convert("RGB") for p in paths[i:i + 16]], return_tensors="pt").to(self.device)
                 v = self.model.get_image_features(**inp)
+                v = v if hasattr(v, 'norm') else v.pooler_output   # transformers >= 5 renvoie un objet
                 out += self.torch.nn.functional.normalize(v, dim=-1).float().cpu().tolist()
         return out
 
@@ -115,6 +116,7 @@ class SigLip2Encoder:
         with self.torch.no_grad():
             inp = self.proc(text=texts, padding="max_length", max_length=64, return_tensors="pt").to(self.device)
             v = self.model.get_text_features(**inp)
+            v = v if hasattr(v, 'norm') else v.pooler_output
         return self.torch.nn.functional.normalize(v, dim=-1).float().cpu().tolist()
 
 

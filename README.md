@@ -44,7 +44,20 @@ est **dans la requête vectorielle** (avant toute récupération). L'ouverture d
 est refusée sans droit, avec la même réponse qu'un élément inexistant. 9 tests : `pytest tests/test_acces.py`.
 
 ## Modèles utilisés (versions) et temps d'indexation
-Voir la section « Mesures » ci-dessous (remplie à partir de `eval/resultats/`).
+Mesures sur Google Colab (GPU T4), détail dans `eval/resultats/`.
+| Rôle | Modèle | Version / environnement | Temps |
+|---|---|---|---|
+| Texte | BAAI/bge-m3 (dense, 1024 dim) | sentence-transformers 5.7.0, torch 2.14.1+cu130 | index de 2 199 éléments : 9,2 s |
+| Images / photos | SigLIP 2 base (`google/siglip2-base-patch16-224`) | transformers 5.22.1 | index de 55 images : 1,2 s |
+| OCR | Tesseract (français) via pytesseract 0.3.13 | — | 16 pages : 33,4 s (CER 0,162) |
+| Index | Qdrant (mode mémoire) | qdrant-client 1.20.0 | — |
+| Ingestion complète | PyMuPDF 2.0 | CPU Colab | 169 s (OCR et export des figures compris) |
+
+Benchmark : OCR (Tesseract, EasyOCR 1.7.2) et encodeurs (CLIP, OpenCLIP, SigLIP 2) dans `eval/benchmark_outils.csv`.
+Résultats d'évaluation (20 questions) : `eval/resultats_evaluation.csv`. **Premier passage** (texte seul / texte + images, SigLIP 2) :
+Hit@5 0,789 / 0,684 ; Recall@5 0,693 / 0,570 ; MRR@10 0,650 / 0,575 : sur ces questions la fusion fait moins bien que le texte seul.
+Les variantes « après analyse » (`eval/resultats/apres_analyse/`) ont été décidées après lecture des échecs, sur les mêmes questions : non indépendantes.
+Le notebook `notebooks/livrable2_colab.ipynb` refait toutes les mesures (SigLIP 2 exige le correctif présent dans `src/indexation/visual.py`).
 
 ## Limites
 - **GPU** : le PC de développement n'a pas de GPU NVIDIA. Les modèles (BGE-M3, CLIP, EasyOCR, SigLIP 2) sont mesurés sur Google Colab (GPU T4) avec `notebooks/livrable2_colab.ipynb`. En local, les backends `hashing` (texte, non sémantique) et `colorgrid` (images, grille de couleurs) servent uniquement à tester la plomberie : leurs scores ne reflètent pas la qualité de recherche.

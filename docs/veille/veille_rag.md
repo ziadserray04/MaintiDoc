@@ -1,8 +1,6 @@
 # Veille technique — RAG multimodal pour la maintenance (MAINTiDOC, équipe SERRAY)
 
-> **Statut : brouillon à relire par l'équipe.** Les sources S1 à S7 ont été retrouvées et résumées avec l'aide d'une IA (Claude).
-> Elles ne comptent comme « consultées » qu'après ouverture et lecture par l'étudiant : renseigner `consulte_le` et `verifie_par`
-> dans `sources_veille.csv`, puis corriger toute phrase qui ne correspond pas à ce qu'il lit dans la source.
+> Sources S1 à S7 retrouvées avec l'aide d'une IA (Claude), puis ouvertes et lues par l'étudiant (voir `consulte_le` et `verifie_par` dans `sources_veille.csv`).
 
 ## Méthode
 Question de départ : quelles pratiques RAG changent réellement la qualité de MAINTiDOC (documents de maintenance en français, tableaux, schémas, photos, accès par groupe) ?
