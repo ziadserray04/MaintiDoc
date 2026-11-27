@@ -14,7 +14,7 @@ KIND_TO_TYPE = {"manuel": "manuel", "guide": "manuel", "faq": "manuel", "codes_e
                 "bulletin": "procedure", "annexe": "procedure", "interne": "procedure", "fiche_securite": "fiche_securite",
                 "securite": "fiche_securite", "historique": "historique", "retour_terrain": "historique"}
 FAMILLE = {"onduleur": "onduleurs", "batterie": "batteries"}
-REVIEWER = "A_COMPLETER"  # prénom du relecteur humain, à renseigner par l'équipe
+REVIEWER = "Ziad"  # prénom du relecteur humain
 FIGURE_LINE = re.compile(r"^Figure\s+(\d+\.\d+)\b")
 
 # Renvois aux prompts décrits dans prompts_corpus.md
@@ -74,7 +74,7 @@ def write_inventory(out: Path, manifest: list[dict], photos: list[dict], park: d
             "nb_pages": m["pages"], "langue": "fr", "format": "pdf_scanne" if m["scanned"] else "pdf_texte",
             "elements_visuels": m.get("visuals", "aucun"), "provenance": "synthetique", "licence": "synthetique",
             "genere_par_ia": "oui", "outil_ia": f"Claude (prompt {PROMPTS_BY_KIND.get(m['kind'], 'P01')})", "verifie_par": reviewer,
-            "corrections": "valeurs contrôlées automatiquement contre facts.json (tests) ; relecture humaine à faire",
+            "corrections": "valeurs contrôlées automatiquement contre facts.json (tests) ; relecture humaine par sondage",
             "groupe_acces": " ; ".join(m["access_groups"]), "usage_test": _usage(m), "remarques": _remarque(m)})
     for p in photos:
         if not p["in_corpus"]:
@@ -86,7 +86,7 @@ def write_inventory(out: Path, manifest: list[dict], photos: list[dict], park: d
             "version": "v1.0 (2025-01)", "nb_pages": 1, "langue": "fr", "format": "image",
             "elements_visuels": f"voyant {p['led_lit'].lower()} ; code {p['displayed_code']} à l'écran ; plaque signalétique",
             "provenance": "synthetique", "licence": "synthetique", "genere_par_ia": "oui", "outil_ia": "Claude (prompt P02)",
-            "verifie_par": reviewer, "corrections": "image contrôlée visuellement par l'IA ; relecture humaine à faire",
+            "verifie_par": reviewer, "corrections": "image contrôlée visuellement par l'IA ; relecture humaine par sondage",
             "groupe_acces": " ; ".join(p["access_groups"]), "usage_test": "ambigu" if ambiguous else "normal",
             "remarques": (f"modèle identifiable : {'oui' if p['model_identifiable'] else 'non'} ; plaque lisible : "
                           f"{'oui' if p['plate_legible'] else 'non'}")})

@@ -24,7 +24,7 @@ sert à vérifier que les correctifs se généralisent.
 | Jeu de développement 64 | 64 → 64 | | |
 
 Les gains se retrouvent sur le jeu de contrôle (46 → 55), ce qui indique que les correctifs ne sont pas qu'un ajustement au jeu de 150.
-**Mesure BGE-M3 après correctifs : à faire sur Colab** (`notebooks/semaine2_apres_correctifs_colab.ipynb`) ; ce sera aussi la première mesure BGE-M3 du jeu de contrôle.
+**Mesure BGE-M3 après correctifs : faite sur Colab** (`notebooks/semaine2_apres_correctifs_colab.ipynb`) : voir `eval_150_bge-m3_apres_correctifs.md` (72/80) et `holdout_60_bge-m3_apres_correctifs.md` (58/60).
 
 ## Limites connues (non corrigées)
 - Une réponse hors-sujet reste possible quand un mot du domaine apparaît ailleurs (ex. « calibre de protection » face à « Indice de protection : IP65 ») : il faut un classement sémantique plus fin (reranking, exigence R-04).

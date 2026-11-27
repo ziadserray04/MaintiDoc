@@ -32,14 +32,14 @@ Statuts : Terminé et vérifié · Implémenté, tests incomplets · En cours ·
 | D-02 | Métadonnées par doc (id, version, statut, famille, groupes d'accès, provenance) | PM §6 | P0 | database | tests/unit | Implémenté (SQLite ; PostgreSQL non validé), tests unitaires |
 | D-03 | Ingestion PDF numériques (PyMuPDF), détection pages scannées | PDF §4.1 | P0 | services/ingestion | e2e #1 | Implémenté, tests incomplets (tests/unit/test_ingestion.py, 10 tests OK sur corpus synthétique) |
 | D-04 | OCR local pour scans | PDF §3,4.1 | P1 | services/ingestion | e2e #2 | Implémenté : OCR français (`fra`), 2 scans du corpus |
-| D-05 | Extraction tableaux et figures avec page + element_id | PDF §4.1 | P0 | services/ingestion | e2e #3 | Implémenté, tests incomplets (tableaux + légendes de figures ; indexation d'image à faire) |
+| D-05 | Extraction tableaux et figures avec page + element_id | PDF §4.1 | P0 | services/ingestion | e2e #3 | Implémenté (tableaux, légendes, figures exportées en PNG et indexées au livrable 2) |
 | D-06 | Ingestion idempotente (hash), reprise sur erreur, versions d'index | PM §7 | P1 | services/ingestion | tests/integration | Implémenté, tests incomplets (hash, rejeu idempotent, erreur isolée ; PostgreSQL/MinIO non faits) |
 | D-07 | Stockage : PostgreSQL (métadonnées), MinIO (fichiers) | PDF §3 | P1 | database, storage | tests/integration | Implémenté, non validé sur serveurs réels (MinIO : faux client ; PostgreSQL : non testé) |
 | R-01 | Embeddings multilingues (BGE-M3 ou équivalent) + Qdrant | PDF §3 | P0 | services/retrieval | recall@5 | Validé sur Colab : BGE-M3 + Qdrant mémoire, Recall@5 0,91-0,97 selon le jeu ; Qdrant serveur non validé |
 | R-02 | Recherche visuelle (CLIP multilingue) sur figures | PDF §4.2 | P1 | services/retrieval | tests multimodaux | Non implémenté |
 | R-03 | Fusion RRF texte + image | PDF §4.2 | P1 | services/retrieval | tests/unit RRF | Non implémenté |
 | R-04 | Reranking des candidats | PDF §4.2 | P1 | services/reranking | comparaison A/B | Non implémenté |
-| R-05 | Filtrage permissions AVANT récupération et à l'affichage | PDF §4.2, §9 | P0 | retrieval, api | tests/security fuite | Implémenté et testé (recherche) ; 0 fuite sur les jeux texte ; contrôle côté API à faire |
+| R-05 | Filtrage permissions AVANT récupération et à l'affichage | PDF §4.2, §9 | P0 | retrieval, api | tests/security fuite | Implémenté et testé (recherche texte et images, ouverture page/image, API : 10 tests au livrable 2) ; 0 fuite sur les jeux texte |
 | R-06 | VLM Qwen2.5-VL-7B-Instruct (ou remplacement justifié) | PDF §3 | P0 | services/multimodal | test GPU séparé | **Bloqué ici (pas de GPU/HF)** |
 | R-07 | Citations = pages/figures réellement récupérées ET soutenant l'affirmation | PDF §4.2 | P0 | services/answer_generation | tests citations non-soutenantes | Implémenté : citations correctes 45/45 (jeu de 150, après correctifs) ; juge sémantique non branché |
 | R-08 | Gestion contradictions et versions obsolètes | PM §14 | P0 | agents/nodes | e2e #8,9 | Partiel : versions obsolètes OK ; contradiction HN-S8 détectée sur 3 formulations sur 6 (jeu de 150) |
