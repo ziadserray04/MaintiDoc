@@ -7,6 +7,7 @@ Question de départ : quelles pratiques RAG changent réellement la qualité de 
 Sources cherchées par thème (chunking, recherche hybride, recherche multimodale, métadonnées/accès, évaluation), en privilégiant les documentations officielles
 (Qdrant), les articles scientifiques (arXiv) et les rapports techniques (Anthropic, OWASP), publiés ou mis à jour depuis 2023. Chaque pratique est classée
 **appliquée / reportée / écartée** selon son coût et ce que nous avons pu mesurer au livrable 2.
+**Outils :** moteur de recherche web et documentations officielles ; un assistant IA (Claude) a proposé des pistes et les liens, puis chaque source a été ouverte et lue par l'étudiant (colonnes `consulte_le` et `verifie_par` de `sources_veille.csv`). **Période :** du 24 au 25 novembre 2026.
 
 ## Fiche 1 — Chunking et contexte du passage (S5, S3)
 - **Problème résolu.** Un passage découpé perd son contexte : « limitation à 63 °C » ne dit plus de quel modèle il s'agit (S5).
@@ -39,19 +40,19 @@ Sources cherchées par thème (chunking, recherche hybride, recherche multimodal
 - **À retenir.** 20 questions écrites avec `document_id pN` attendus, comparaison texte seul / texte + images, Recall@5 et MRR@10 (**appliquée**). Mesures de fidélité à la Ragas : **reportées** au livrable sur la génération de réponse.
 
 ## Synthèse des pratiques
-| # | Pratique | Sources | Décision | Remarque |
+| # | Pratique | Sources | Décision | Justification pour MaintiDoc |
 |---|---|---|---|---|
-| 1 | Découpage par section / ligne de tableau | S5 | appliquée | code d'erreur et cause dans le même passage |
-| 2 | Préfixe modèle + section (contexte déterministe) | S5 | appliquée | version légère, sans LLM |
-| 3 | Contexte du passage généré par LLM | S5 | reportée | coût d'un appel par passage |
-| 4 | Fusion RRF texte + images | S1 | appliquée | k = 60, non comparé à k = 2 |
-| 5 | BM25 / sparse en plus du dense | S1, S3, S5 | reportée | boost lexical des codes en attendant |
-| 6 | Encodeur CLIP sur figures et photos | S4 | appliquée | benchmark de 3 encodeurs |
-| 7 | Indexation d'images de pages (ColPali) | S4 | écartée | GPU insuffisant |
-| 8 | Filtre d'accès dans la requête vectorielle | S2, S7 | appliquée | 9 tests automatiques |
-| 9 | Journal de récupération immuable | S7 | reportée | hors périmètre L2 |
-| 10 | Recall@5 / MRR@10 sur questions écrites | S6 | appliquée | jeu de 20 questions |
-| 11 | Évaluation sans référence (Ragas) | S6 | reportée | dépend de la génération de réponse |
+| 1 | Découpage par section / ligne de tableau | S5 | appliquée | code d'erreur et cause dans le même passage (`src/ingestion/pipeline.py`) |
+| 2 | Préfixe modèle + section (contexte déterministe) | S5 | appliquée | version légère, sans LLM (`build_index`) |
+| 3 | Contexte du passage généré par LLM | S5 | reportée (semaine 5) | un appel LLM par passage ; à tester si l'évaluation complète montre des échecs de contexte |
+| 4 | Fusion RRF texte + images | S1 | appliquée | `src/recherche/fusion.py` ; k = 60 non comparé à k = 2 ; la fusion de base a fait moins bien que le texte seul |
+| 5 | BM25 / sparse en plus du dense | S1, S3, S5 | reportée (semaine 5) | boost lexical des codes en attendant ; à comparer à l'évaluation complète |
+| 6 | Encodeur image-texte sur figures et photos | S4 | appliquée | 3 encodeurs comparés, SigLIP 2 retenu (`eval/benchmark_outils.csv`) |
+| 7 | Indexation d'images de pages (ColPali) | S4 | écartée | exige un VLM et trop de mémoire GPU pour notre T4 |
+| 8 | Filtre d'accès dans la requête vectorielle | S2, S7 | appliquée | `src/indexation/index.py` ; 10 tests automatiques |
+| 9 | Journal de récupération immuable | S7 | reportée (semaine 6) | hors périmètre du livrable 2 ; à ajouter à la finalisation |
+| 10 | Recall@5 / MRR@10 sur questions écrites | S6 | appliquée | `scripts/evaluer_recherche.py`, 20 questions |
+| 11 | Évaluation sans référence (Ragas) | S6 | reportée (semaine 5) | dépend de la génération de réponse (semaine 3) |
 
 ## Sources
 Voir `sources_veille.csv` (S1 à S7). [S1] Qdrant, *Hybrid and Multi-Stage Queries*. [S2] Qdrant, *Filtering*. [S3] Chen et al., 2024, *M3-Embedding*. [S4] Faysse et al., 2024, *ColPali*. [S5] Anthropic, 2024, *Introducing Contextual Retrieval*. [S6] Es et al., 2023, *Ragas*. [S7] OWASP, 2025, *LLM08:2025 Vector and Embedding Weaknesses*.

@@ -13,7 +13,7 @@ Q11,À quelle température le HN-S8 commence-t-il à limiter sa puissance ?,,sar
 Q12,Que signifie le voyant orange fixe ?,,karim.installateur,guide_general_onduleur p3,ambigue
 Q13,Quelle est l'alarme de température haute de la HN-B10 ?,,karim.installateur,manuel_hnb10_v2 p4,ambigue_version_obsolete
 Q14,Quelle est la limite interne de test indiquée dans la note du bureau d'études ?,,nadia.responsable,note_confidentielle_engineering p1,confidentiel_autorise
-Q15,Quelle est la limite interne de test indiquée dans la note du bureau d'études ?,,karim.installateur,,confidentiel_refuse
+Q15,Quelle est la limite interne de test indiquée dans la note du bureau d'études ?,,karim.installateur,aucun (accès refusé),acces
 Q16,Que signifie le voyant allumé sur cette photo ?,corpus/eval_images/photo_panneau_hns10.png,karim.installateur,manuel_hns10_v2 p3;manuel_hns10_v2 p7,photo
 Q17,Que signifie le voyant allumé sur cette photo de batterie ?,corpus/eval_images/photo_panneau_hnb13.png,karim.installateur,manuel_hnb13_v2 p3;manuel_hnb13_v2 p7,photo
 Q18,Le code E401 s'affiche sur cet appareil : que faire ?,corpus/eval_images/photo_panneau_hns8.png,sara.sav,codes_hns8_v1 p2;codes_hns8_v1 p7,photo

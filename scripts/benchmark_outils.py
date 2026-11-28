@@ -145,8 +145,9 @@ def main() -> None:
                 r = json.loads(line[7:])
             else:
                 r = {"qualite": "indisponible", "temps": "", "memoire": "", "note": (p.stderr.strip().splitlines() or ["?"])[-1][:160]}
-            rows.append({"categorie": kind, "outil": name, "qualite": r["qualite"], "temps": r["temps"],
-                         "memoire": r["memoire"], "licence": LICENCES.get(name, "?"), "note": r.get("note", "")})
+            rows.append({"Composant": "OCR" if kind == "ocr" else "Encodeur texte-image", "Option": name,
+                         "Qualité": r["qualite"], "Temps": r["temps"], "Mémoire": r["memoire"],
+                         "Licence": LICENCES.get(name, "?"), "Décision": "à renseigner d'après les mesures"})
             print(rows[-1], flush=True)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     with a.out.open("w", encoding="utf-8", newline="") as f:

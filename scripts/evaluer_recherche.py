@@ -1,9 +1,12 @@
 """Évaluation de la recherche : texte seul vs texte + images fusionnées (RRF).
 Usage : python scripts/evaluer_recherche.py --questions eval/questions_test.csv --ingestion data/ingestion \
             --embedding hashing|bge-m3 --encoder colorgrid|clip --out eval/resultats
-Un élément = « document_id pN » (dédoublonné dans l'ordre du classement). Hit@5 : au moins un élément attendu dans le
-top 5. Recall@5 : part des éléments attendus présents dans le top 5. MRR@10 : 1/rang du premier élément attendu (top 10).
-Question de type confidentiel_refuse : réussite si aucun élément du groupe interdit n'est renvoyé (hors Recall/MRR)."""
+Un élément = « document_id pN » (dédoublonné dans l'ordre du classement).
+Recall@5 (définition du sujet) : part des questions pour lesquelles un élément attendu figure dans les 5 premiers résultats.
+MRR@10 : moyenne de 1/rang du premier bon résultat (0 s'il est absent des 10 premiers).
+En plus : recall_elements_at_5 = part des éléments attendus présents dans le top 5 (moyenne par question).
+Question d'accès refusé (elements_attendus = « aucun (accès refusé) ») : réussite si aucun élément du groupe interdit
+n'est renvoyé ; elle est comptée à part, hors Recall/MRR."""
 import argparse
 import csv
 import json
@@ -51,12 +54,12 @@ def main() -> None:
             hits = svc.search(q["utilisateur"], q["question"], photo, cfg["mode"], top_k=30, text_weight=cfg["w"])
             ranked = ranked_elements(hits)
             expected = [e for e in q["elements_attendus"].split(";") if e]
-            if q["type_question"] == "confidentiel_refuse":
+            if q["elements_attendus"].strip().lower().startswith("aucun"):
                 refus_n += 1
                 ok = not any(e.startswith(FORBIDDEN_DOC) for e in ranked)
                 refus_ok += ok
                 detail.append(dict(question_id=q["question_id"], config=cname, hit_at_5="OK(aucun doc interdit)" if ok else "FUITE",
-                                   rang_premier_attendu="", recall_at_5="", rr_at_10="", top5=" | ".join(ranked[:5])))
+                                   rang_premier_attendu="", recall_elements_at_5="", rr_at_10="", top5=" | ".join(ranked[:5])))
                 continue
             ranks = [ranked.index(e) + 1 for e in expected if e in ranked]
             first = min(ranks) if ranks else None
@@ -65,8 +68,8 @@ def main() -> None:
             rr = 1 / first if first and first <= 10 else 0.0
             hit5 += h5; rec5 += r5; mrr += rr; n += 1
             detail.append(dict(question_id=q["question_id"], config=cname, hit_at_5=h5, rang_premier_attendu=first or "",
-                               recall_at_5=round(r5, 3), rr_at_10=round(rr, 3), top5=" | ".join(ranked[:5])))
-        summary[cname] = dict(questions_notees=int(n), hit_at_5=round(hit5 / n, 3), recall_at_5=round(rec5 / n, 3),
+                               recall_elements_at_5=round(r5, 3), rr_at_10=round(rr, 3), top5=" | ".join(ranked[:5])))
+        summary[cname] = dict(questions_notees=int(n), recall_at_5=round(hit5 / n, 3), recall_elements_at_5=round(rec5 / n, 3),
                               mrr_at_10=round(mrr / n, 3), acces_refuse_sans_fuite=f"{refus_ok}/{refus_n}")
     with (a.out / "resultats_evaluation.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(detail[0])); w.writeheader(); w.writerows(detail)

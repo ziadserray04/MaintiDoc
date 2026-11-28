@@ -1,4 +1,4 @@
-question_id,config,hit_at_5,rang_premier_attendu,recall_at_5,rr_at_10,top5
+question_id,config,hit_at_5,rang_premier_attendu,recall_elements_at_5,rr_at_10,top5
 Q01,texte_seul,1,1,1.0,1.0,manuel_hns10_v2 p4 | manuel_hns10_v2 p6 | manuel_hns10_v2 p7 | manuel_hns10_v2 p3 | manuel_hns10_v2 p9
 Q02,texte_seul,1,1,0.667,1.0,manuel_hnb10_v2 p4 | manuel_hns10_v2 p4 | manuel_hnb20_v2 p4 | manuel_hnb30_v2 p4 | manuel_hnb10_v2 p10
 Q03,texte_seul,1,2,1.0,0.5,manuel_hns8_v2 p9 | codes_hns8_v1 p2 | codes_hns8_v1 p6 | manuel_hns3_v2 p9 | manuel_hns5_v2 p9
