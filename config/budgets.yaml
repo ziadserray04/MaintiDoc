@@ -1,0 +1,10 @@
+# Limites appliquées par le CODE (pas par le modèle).
+max_mcp_calls: 3
+max_model_calls: 6
+max_auto_seconds: 60
+max_approval_attempts: 2
+max_image_bytes: 5000000
+max_question_chars: 1000
+max_context_passages: 8
+max_new_tokens: 512
+approval_ttl_seconds: 900

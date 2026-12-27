@@ -1,0 +1,16 @@
+# Groupes autorisés par équipement (serveur MCP). Les identifiants sont ceux de corpus/inventaire.csv.
+equipements:
+  HN-S3-01: [grp_installateurs, grp_sav, grp_engineering]
+  HN-S5-01: [grp_installateurs, grp_sav, grp_engineering]
+  HN-S6-01: [grp_installateurs, grp_sav, grp_engineering]
+  HN-S8-01: [grp_installateurs, grp_sav, grp_engineering]
+  HN-S10-01: [grp_installateurs, grp_sav, grp_engineering]
+  HN-T15-01: [grp_installateurs, grp_sav, grp_engineering]
+  HN-T20-01: [grp_installateurs, grp_sav, grp_engineering]
+  HN-B5-01: [grp_sav, grp_engineering]
+  HN-B7-01: [grp_sav, grp_engineering]
+  HN-B10-01: [grp_sav, grp_engineering]
+  HN-B13-01: [grp_sav, grp_engineering]
+  HN-B15-01: [grp_sav, grp_engineering]
+  HN-B20-01: [grp_sav, grp_engineering]
+  HN-B30-01: [grp_sav, grp_engineering]
