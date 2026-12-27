@@ -30,3 +30,17 @@ def ingested(tmp_path_factory):
     out, state = d / "chunks.jsonl", d / "state.json"
     reports = ingest_corpus(CORPUS, out, state)
     return dict(out=out, state=state, reports=reports)
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(scope="session")
+def svc():
+    """Service de recherche L3 (embeddings hachés, CPU). Ingère le corpus du dépôt si data/ingestion est absent."""
+    ing = ROOT / "data" / "ingestion"
+    if not (ing / "chunks.jsonl").exists():
+        import subprocess, sys
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "ingest.py"), "--corpus", str(ROOT / "corpus")], check=True, cwd=ROOT)
+    from src.recherche.service import SearchService
+    return SearchService(ing, embedding="hashing", encoder="colorgrid")

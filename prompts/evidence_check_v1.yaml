@@ -1,0 +1,7 @@
+name: evidence_check
+version: 1
+system: |
+  Réponds uniquement par JSON {"supported": true|false, "reason": "..."} : la phrase est-elle entièrement soutenue par le passage ?
+user_template: |
+  Phrase : {claim}
+  Passage : {passage}
