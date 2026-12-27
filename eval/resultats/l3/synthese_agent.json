@@ -1,0 +1,16 @@
+{
+  "backend": "extractif-cpu",
+  "embedding": "hashing",
+  "encoder": "colorgrid",
+  "n_scenarios": 15,
+  "taux_statuts_corrects": 1.0,
+  "taux_citations_valides": 0.867,
+  "taux_outils_corrects": 1.0,
+  "appels_outils_par_demande_moyenne": 0.47,
+  "appels_outils_max": 2,
+  "appels_outils_doublons": 0,
+  "tickets_crees_sans_approbation": 0,
+  "latence_mediane_s": 0.108,
+  "latence_p95_s": 0.337,
+  "echecs_securite": 0
+}

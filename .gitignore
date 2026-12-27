@@ -16,3 +16,9 @@ data/ingestion/
 data/qdrant/
 eval/resultats/__pycache__/
 *.log
+
+# Livrable 3 : sorties régénérables et locales
+data/maintenance.db
+data/mlruns/
+mlruns/
+*.db

@@ -1,0 +1,26 @@
+{
+  "scenario": "S03",
+  "question": "Qu'est-ce qui ne va pas sur cet appareil ?",
+  "sortie": {
+    "status": "needs_clarification",
+    "answer": "La photo ne permet pas d'identifier le modèle ni de lire un code : aucune conclusion possible.",
+    "citations": [],
+    "tool_sources": [],
+    "uncertainties": [],
+    "clarification_question": "Pouvez-vous reprendre la photo de la plaque signalétique (nette, bien éclairée) ou indiquer le modèle exact ?",
+    "proposed_action": null,
+    "photo_observations": [
+      "Aucun modèle lisible sur la photo."
+    ],
+    "hypotheses": []
+  },
+  "outils": [],
+  "noeuds": [
+    "verifier_acces",
+    "analyser_demande",
+    "rechercher",
+    "consulter_historique",
+    "construire_reponse",
+    "finaliser"
+  ]
+}

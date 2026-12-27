@@ -8,7 +8,8 @@ from pydantic import ValidationError
 
 from src.acces.controle import AccessDenied, get_user
 from src.generation.prompts import load_prompt
-from src.generation.safety import quarantine
+from src.generation.safety import looks_like_injection, quarantine
+from src.reponse.answer import lexical_support
 from src.reponse.evidence import verify_support
 from src.schemas.agent import AgentOutput
 
@@ -49,7 +50,16 @@ def _parse(raw: str) -> AgentOutput:
     return AgentOutput.model_validate(data)
 
 
-def verify_citations(out: AgentOutput, user_id: str, svc, retrieved: set[tuple], trace: RunTrace) -> AgentOutput:
+def _relevant(query: str, rows: list[dict]) -> bool:
+    """Pertinence : le passage cité doit reprendre les mots-clés de la question (tous si la question en a 2 ou moins)."""
+    from src.reponse.answer import FR_STOP, MODEL_RE
+    from src.indexation.embeddings import normalize
+    n = len({w for w in re.findall(r"[a-z0-9]+", normalize(MODEL_RE.sub(" ", query))) if len(w) > 2 and w not in FR_STOP})
+    need = 1.0 if n <= 2 else 0.5
+    return any(lexical_support(query, r["text"]) >= need for r in rows)
+
+
+def verify_citations(out: AgentOutput, user_id: str, svc, retrieved: set[tuple], trace: RunTrace, query: str = "") -> AgentOutput:
     """Écarte toute citation non récupérée, non autorisée, inexistante ou qui ne soutient pas la réponse."""
     user = get_user(user_id)
     store = svc.store
@@ -65,10 +75,16 @@ def verify_citations(out: AgentOutput, user_id: str, svc, retrieved: set[tuple],
         except AccessDenied:
             trace.dropped_citations.append(f"{key} : non autorisée")
             continue
+        if looks_like_injection(row["text"]):          # une source qui contient une consigne n'est pas une source fiable
+            trace.dropped_citations.append(f"{key} : source contenant une instruction suspecte")
+            continue
         keep.append((c, row))
     if out.status == "answered":
         keep = [(c, r) for c, r in keep if verify_support(out.answer, r["text"], min_overlap=0.5).supported
                 or r["text"].strip() in out.answer or out.answer.strip() in r["text"]]
+        if query and keep and not _relevant(query, [r for _, r in keep]):
+            trace.dropped_citations.append("passage cité sans rapport avec la question")
+            keep = []
         if not keep and not out.tool_sources:
             return _abstain("Je n'ai pas de source accessible et suffisante pour répondre à cette question.",
                             ["Aucune citation vérifiable : abstention."])
@@ -101,7 +117,7 @@ def generate_answer(question: str, query: str, user_id: str, passages: list, bac
     if out is None:
         return _abstain("La réponse du modèle n'a pas pu être validée : abstention.", ["schéma invalide"]), trace
     retrieved = {(h.document_id, h.page, h.element_id) for h in passages} | set(getattr(backend, "last_retrieved", []) or [])
-    out = verify_citations(out, user_id, svc, retrieved, trace)
+    out = verify_citations(out, user_id, svc, retrieved, trace, query)
     if flagged:
         out = out.model_copy(update={"uncertainties": out.uncertainties + ["Un passage contenait une instruction suspecte : ignorée."]})
     return out, trace

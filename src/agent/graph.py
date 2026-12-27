@@ -206,6 +206,10 @@ def build_graph(rt: Runtime):
                 out = out.model_copy(update={"answer": out.answer + "\n\n" + " ".join(parts), "tool_sources": tool_src})
             else:
                 out = out.model_copy(update={"answer": out.answer + "\n\n" + " ".join(parts), "tool_sources": tool_src})
+        if out.status == "abstained" and s.get("photo") and not s.get("equipment_model") and not parts:
+            out = AgentOutput(status="needs_clarification", answer="La photo ne permet pas d'identifier le modèle ni de lire un code : aucune conclusion possible.",
+                              clarification_question="Pouvez-vous reprendre la photo de la plaque signalétique (nette, bien éclairée) ou indiquer le modèle exact ?",
+                              uncertainties=out.uncertainties)
         out = out.model_copy(update={"photo_observations": obs,
                                      "uncertainties": out.uncertainties + extra_unc})
         return {"output": out.model_dump(), "model_calls": model_budget.used, "prompts": trace.prompts if trace else {},

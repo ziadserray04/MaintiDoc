@@ -1,0 +1,30 @@
+{
+  "scenario": "S01",
+  "question": "Quel est le calibre du fusible AC à prévoir pour le HN-S6 ?",
+  "sortie": {
+    "status": "answered",
+    "answer": "Calibre du fusible AC : 24 A",
+    "citations": [
+      {
+        "document_id": "manuel_hns6_v2",
+        "page": 4,
+        "element_id": "table_4_1_r13"
+      }
+    ],
+    "tool_sources": [],
+    "uncertainties": [],
+    "clarification_question": null,
+    "proposed_action": null,
+    "photo_observations": [],
+    "hypotheses": []
+  },
+  "outils": [],
+  "noeuds": [
+    "verifier_acces",
+    "analyser_demande",
+    "rechercher",
+    "consulter_historique",
+    "construire_reponse",
+    "finaliser"
+  ]
+}

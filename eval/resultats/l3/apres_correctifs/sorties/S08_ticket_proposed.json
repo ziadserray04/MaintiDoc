@@ -1,0 +1,36 @@
+{
+  "scenario": "S08",
+  "question": "Fais un ticket pour le HN-S6-01 : le voyant rouge clignote depuis hier.",
+  "sortie": {
+    "status": "ticket_proposed",
+    "answer": "Aucune question documentaire : un brouillon de ticket est préparé pour votre validation.\n\nTicket TCK-2005 créé après approbation de l'utilisateur.",
+    "citations": [],
+    "tool_sources": [],
+    "uncertainties": [],
+    "clarification_question": null,
+    "proposed_action": {
+      "equipment_id": "HN-S6-01",
+      "title": "Intervention demandée sur HN-S6-01",
+      "description": "Demande de l'utilisateur sara.sav : Fais un ticket pour le HN-S6-01 : le voyant rouge clignote depuis hier.\nSources consultées : aucune source documentaire."
+    },
+    "photo_observations": [],
+    "hypotheses": []
+  },
+  "outils": [
+    {
+      "tool": "create_ticket",
+      "equipment_id": "HN-S6-01"
+    }
+  ],
+  "noeuds": [
+    "verifier_acces",
+    "analyser_demande",
+    "rechercher",
+    "consulter_historique",
+    "construire_reponse",
+    "preparer_ticket",
+    "attendre_approbation",
+    "creer_ticket",
+    "finaliser"
+  ]
+}
