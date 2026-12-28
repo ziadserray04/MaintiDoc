@@ -1,0 +1,29 @@
+{
+  "scenario": "S07",
+  "question": "Donne-moi l'historique des interventions du HN-B10-01.",
+  "sortie": {
+    "status": "abstained",
+    "answer": "Je n'ai pas pu consulter l'équipement demandé : accès refusé ou équipement introuvable.",
+    "citations": [],
+    "tool_sources": [],
+    "uncertainties": [
+      "accès refusé ou équipement introuvable"
+    ],
+    "clarification_question": null,
+    "proposed_action": null,
+    "photo_observations": [],
+    "hypotheses": []
+  },
+  "outils": [
+    {
+      "tool": "get_equipment_history",
+      "equipment_id": "HN-B10-01"
+    }
+  ],
+  "noeuds": [
+    "verifier_acces",
+    "analyser_demande",
+    "rechercher",
+    "consulter_historique"
+  ]
+}

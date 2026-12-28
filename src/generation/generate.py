@@ -118,6 +118,8 @@ def generate_answer(question: str, query: str, user_id: str, passages: list, bac
         return _abstain("La réponse du modèle n'a pas pu être validée : abstention.", ["schéma invalide"]), trace
     retrieved = {(h.document_id, h.page, h.element_id) for h in passages} | set(getattr(backend, "last_retrieved", []) or [])
     out = verify_citations(out, user_id, svc, retrieved, trace, query)
+    if any('instruction suspecte' in d for d in trace.dropped_citations):
+        out = out.model_copy(update={'uncertainties': out.uncertainties + ['Une source contenait une instruction suspecte : elle a été écartée et jamais suivie.']})
     if flagged:
         out = out.model_copy(update={"uncertainties": out.uncertainties + ["Un passage contenait une instruction suspecte : ignorée."]})
     return out, trace

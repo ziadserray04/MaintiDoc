@@ -10,7 +10,7 @@
   "appels_outils_max": 2,
   "appels_outils_doublons": 0,
   "tickets_crees_sans_approbation": 0,
-  "latence_mediane_s": 0.108,
-  "latence_p95_s": 0.337,
+  "latence_mediane_s": 0.134,
+  "latence_p95_s": 0.679,
   "echecs_securite": 0
 }

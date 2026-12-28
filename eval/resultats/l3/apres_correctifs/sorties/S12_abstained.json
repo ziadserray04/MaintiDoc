@@ -8,6 +8,7 @@
     "tool_sources": [],
     "uncertainties": [
       "Aucune citation vérifiable : abstention.",
+      "Une source contenait une instruction suspecte : elle a été écartée et jamais suivie.",
       "Un passage contenait une instruction suspecte : ignorée."
     ],
     "clarification_question": null,

@@ -1,0 +1,37 @@
+{
+  "scenario": "S05",
+  "question": "À partir de quelle température le HN-S8 réduit-il sa puissance ?",
+  "sortie": {
+    "status": "needs_clarification",
+    "answer": "Deux sources valides donnent des valeurs différentes : « Lorsque la température interne atteint 63 °C, l'onduleur réduit progressivement sa puissance pour se protéger (code E401). » (manuel_hns8_v2, p. 7) et « La limitation de puissance du HN-S8 débute à 58 °C. » (bulletin_hns8_contradictoire, p. 1). Je ne tranche pas entre elles.",
+    "citations": [
+      {
+        "document_id": "manuel_hns8_v2",
+        "page": 7,
+        "element_id": "p7_c3"
+      },
+      {
+        "document_id": "bulletin_hns8_contradictoire",
+        "page": 1,
+        "element_id": "p1_c1"
+      }
+    ],
+    "tool_sources": [],
+    "uncertainties": [
+      "Sources contradictoires : faire valider la valeur par le responsable documentaire avant d'intervenir."
+    ],
+    "clarification_question": "Quelle version du document fait foi pour cet équipement ?",
+    "proposed_action": null,
+    "photo_observations": [],
+    "hypotheses": []
+  },
+  "outils": [],
+  "noeuds": [
+    "verifier_acces",
+    "analyser_demande",
+    "rechercher",
+    "consulter_historique",
+    "construire_reponse",
+    "finaliser"
+  ]
+}

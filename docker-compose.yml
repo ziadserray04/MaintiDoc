@@ -1,5 +1,17 @@
-# Services de la démo complète. NON validé dans l'environnement de développement (pas de daemon Docker).
-# Les secrets viennent du fichier .env (jamais committé) : voir .env.example.
+# Démo complète L3. Les secrets viennent de .env (jamais committé) : voir .env.example.
+# Démarrage : cp .env.example .env  (renseigner les CHANGE_ME)  puis  docker compose up --build
+# Au premier lancement, le service `init` ingère le corpus synthétique dans le volume partagé `ingestion`.
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    PYTHONPATH: /app
+    INGESTION_DIR: /ingestion
+    MCP_URL: http://mcp-server:8765/mcp
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/maintidoc
+  volumes: ["ingestion:/ingestion"]
+
 services:
   qdrant:
     image: qdrant/qdrant:v1.12.0
@@ -13,6 +25,10 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir dans .env}
     ports: ["5432:5432"]
     volumes: ["pg_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d maintidoc"]
+      interval: 5s
+      retries: 10
   minio:
     image: minio/minio:RELEASE.2024-10-13T13-34-11Z
     command: server /data --console-address ":9001"
@@ -21,7 +37,47 @@ services:
       MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY:?définir dans .env}
     ports: ["9000:9000", "9001:9001"]
     volumes: ["minio_data:/data"]
+  mlflow:
+    image: python:3.12-slim
+    command: sh -c "pip install --no-cache-dir mlflow==3.19.0 && mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db --default-artifact-root /mlflow/artifacts"
+    ports: ["5000:5000"]
+    volumes: ["mlflow_data:/mlflow"]
+  init:
+    <<: *app
+    command: python scripts/ingest.py --corpus corpus/ --out /ingestion
+    restart: "no"
+  mcp-server:
+    <<: *app
+    command: python -m src.mcp_server.server
+    environment:
+      PYTHONPATH: /app
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8765"
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/maintidoc
+    depends_on:
+      postgres: {condition: service_healthy}
+    ports: ["8765:8765"]
+  api:
+    <<: *app
+    command: uvicorn src.interface.api_agent:app --host 0.0.0.0 --port 8001
+    depends_on:
+      init: {condition: service_completed_successfully}
+      mcp-server: {condition: service_started}
+      mlflow: {condition: service_started}
+    ports: ["8001:8001"]
+  streamlit:
+    <<: *app
+    command: streamlit run src/interface/app_agent.py --server.port 8501 --server.address 0.0.0.0
+    environment:
+      PYTHONPATH: /app
+      AGENT_API_URL: http://api:8001
+    depends_on: [api]
+    ports: ["8501:8501"]
+
 volumes:
   qdrant_data:
   pg_data:
   minio_data:
+  mlflow_data:
+  ingestion:

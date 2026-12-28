@@ -14,7 +14,8 @@ class Tracker:
         self.enabled, self.mlflow = enabled, None
         if enabled:
             import mlflow
-            mlflow.set_tracking_uri(uri or os.getenv("MLFLOW_TRACKING_URI") or f"file:{Path('data/mlruns').resolve()}")
+            Path('data').mkdir(exist_ok=True)
+            mlflow.set_tracking_uri(uri or os.getenv("MLFLOW_TRACKING_URI") or f"sqlite:///{Path('data/mlflow.db').resolve()}")
             mlflow.set_experiment(experiment)
             self.mlflow = mlflow
 

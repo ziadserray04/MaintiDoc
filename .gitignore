@@ -22,3 +22,4 @@ data/maintenance.db
 data/mlruns/
 mlruns/
 *.db
+data/mlflow.db

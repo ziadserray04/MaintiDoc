@@ -1,13 +1,13 @@
 # Veille technique — RAG multimodal pour la maintenance (MAINTiDOC, équipe SERRAY)
 
-> Sources S1 à S7 retrouvées avec l'aide d'une IA (Claude), puis ouvertes et lues par l'étudiant (voir `consulte_le` et `verifie_par` dans `sources_veille.csv`).
+> Sources S1 à S7 retrouvées avec l'aide d'une IA (Claude), puis ouvertes et lues par l'étudiant (voir `consulte_le` et `verifie_par` dans `sources_veille_rag.csv`).
 
 ## Méthode
 Question de départ : quelles pratiques RAG changent réellement la qualité de MAINTiDOC (documents de maintenance en français, tableaux, schémas, photos, accès par groupe) ?
 Sources cherchées par thème (chunking, recherche hybride, recherche multimodale, métadonnées/accès, évaluation), en privilégiant les documentations officielles
 (Qdrant), les articles scientifiques (arXiv) et les rapports techniques (Anthropic, OWASP), publiés ou mis à jour depuis 2023. Chaque pratique est classée
 **appliquée / reportée / écartée** selon son coût et ce que nous avons pu mesurer au livrable 2.
-**Outils :** moteur de recherche web et documentations officielles ; un assistant IA (Claude) a proposé des pistes et les liens, puis chaque source a été ouverte et lue par l'étudiant (colonnes `consulte_le` et `verifie_par` de `sources_veille.csv`). **Période :** du 24 au 25 novembre 2026.
+**Outils :** moteur de recherche web et documentations officielles ; un assistant IA (Claude) a proposé des pistes et les liens, puis chaque source a été ouverte et lue par l'étudiant (colonnes `consulte_le` et `verifie_par` de `sources_veille_rag.csv`). **Période :** du 24 au 25 novembre 2026.
 
 ## Fiche 1 — Chunking et contexte du passage (S5, S3)
 - **Problème résolu.** Un passage découpé perd son contexte : « limitation à 63 °C » ne dit plus de quel modèle il s'agit (S5).
@@ -55,4 +55,4 @@ Sources cherchées par thème (chunking, recherche hybride, recherche multimodal
 | 11 | Évaluation sans référence (Ragas) | S6 | reportée (semaine 5) | dépend de la génération de réponse (semaine 3) |
 
 ## Sources
-Voir `sources_veille.csv` (S1 à S7). [S1] Qdrant, *Hybrid and Multi-Stage Queries*. [S2] Qdrant, *Filtering*. [S3] Chen et al., 2024, *M3-Embedding*. [S4] Faysse et al., 2024, *ColPali*. [S5] Anthropic, 2024, *Introducing Contextual Retrieval*. [S6] Es et al., 2023, *Ragas*. [S7] OWASP, 2025, *LLM08:2025 Vector and Embedding Weaknesses*.
+Voir `sources_veille_rag.csv` (S1 à S7). [S1] Qdrant, *Hybrid and Multi-Stage Queries*. [S2] Qdrant, *Filtering*. [S3] Chen et al., 2024, *M3-Embedding*. [S4] Faysse et al., 2024, *ColPali*. [S5] Anthropic, 2024, *Introducing Contextual Retrieval*. [S6] Es et al., 2023, *Ragas*. [S7] OWASP, 2025, *LLM08:2025 Vector and Embedding Weaknesses*.
