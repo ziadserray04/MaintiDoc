@@ -1,0 +1,15 @@
+flowchart LR
+  U[Utilisateur] --> UI[Streamlit<br/>question + photo<br/>écran d'approbation]
+  UI --> API[API FastAPI<br/>/agent/ask<br/>/agent/decision]
+  API --> AG[[Agent LangGraph<br/>9 nœuds, budgets]]
+  AG --> R[Recherche multimodale L2<br/>filtre d'accès avant récupération]
+  AG --> G[Génération sourcée<br/>Qwen2.5-VL ou extractif<br/>citations vérifiées par le code]
+  AG --> M[Client MCP]
+  M --> S[Serveur MCP<br/>historique, tickets ouverts,<br/>create_ticket]
+  S --> DB[(Base de maintenance<br/>PostgreSQL / SQLite)]
+  AG -. interrupt .-> UI
+  UI -- clic Approuver --> API
+  API -- jeton signé HMAC<br/>lié au contenu --> AG
+  AG --> T[(MLflow<br/>traces sans contenu brut)]
+  classDef h fill:#fff4d6,stroke:#b26a00
+  class UI,API h

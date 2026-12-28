@@ -1,0 +1,1 @@
+pytest tests/ : 129 tests réussis, 0 échec (3 min 14 s, CPU, Python 3.13)

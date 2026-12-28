@@ -1,0 +1,27 @@
+sequenceDiagram
+  actor U as Utilisateur
+  participant UI as Streamlit
+  participant API as API agent
+  participant G as Graphe LangGraph
+  participant M as Serveur MCP
+  U->>UI: « Fais un ticket pour HN-S6-01 : voyant rouge… »
+  UI->>API: /agent/ask
+  API->>G: run(question, utilisateur)
+  G->>G: brouillon (équipement forcé par le code)
+  G-->>API: interrupt() : brouillon en attente
+  API-->>UI: contenu exact du ticket
+  Note over UI,U: Rien n'est créé. L'humain relit, peut modifier
+  U->>UI: Approuver (ou Refuser)
+  UI->>API: /agent/decision
+  API->>API: jeton HMAC (utilisateur, hash du contenu, nonce, expiration)
+  API->>G: resume(contenu, jeton)
+  G->>M: create_ticket(contenu, jeton)
+  M->>M: droits sur l'équipement + vérifie le jeton + clé d'idempotence
+  alt jeton absent, falsifié, expiré, autre utilisateur ou contenu modifié
+    M-->>G: refus : aucun ticket
+  else clé déjà vue
+    M-->>G: ticket existant (pas de doublon)
+  else nouvelle clé
+    M-->>G: ticket créé TCK-xxxx
+  end
+  G-->>UI: résultat
