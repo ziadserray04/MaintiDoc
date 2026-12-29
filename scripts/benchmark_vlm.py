@@ -48,9 +48,13 @@ def main():
     ap.add_argument("--encoder", default="siglip2")
     ap.add_argument("--csv", default=str(ROOT / "eval" / "benchmark_outils.csv"))
     args = ap.parse_args()
-    res = [run(c, args) for c in args.configs]
-    (ROOT / "eval" / "resultats" / "l3_vlm").mkdir(parents=True, exist_ok=True)
-    (ROOT / "eval" / "resultats" / "l3_vlm" / "benchmark_vlm.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+    base = ROOT / "eval" / "resultats" / "l3_vlm"
+    base.mkdir(parents=True, exist_ok=True)
+    res = []
+    for c in args.configs:          # résultat écrit après CHAQUE config : une coupure de session ne perd plus rien
+        res.append(run(c, args))
+        (base / "benchmark_vlm.json").write_text(json.dumps(res, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[benchmark_vlm] {c} terminé", flush=True)
     with Path(args.csv).open("a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         for r in res:
