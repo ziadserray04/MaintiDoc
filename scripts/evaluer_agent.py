@@ -80,13 +80,13 @@ def main():
     a = ap.parse_args()
     out = Path(a.out)
     (out / "sorties").mkdir(parents=True, exist_ok=True)
+    svc = SearchService(Path(a.ingestion), embedding=a.embedding, encoder=a.encoder)
     if a.backend == "qwen":
         from src.generation.backends import QwenVLBackend
         backend = QwenVLBackend(quantization=a.vlm_quantization)
     else:
         from src.generation.backends import ExtractiveBackend
         backend = ExtractiveBackend()
-    svc = SearchService(Path(a.ingestion), embedding=a.embedding, encoder=a.encoder)
     eng = get_engine(f"sqlite:///{Path(tempfile.mkdtemp()) / 'eval.db'}")
     seed(eng, extra_interventions=[POISON])
     tracker = Tracker(enabled=not a.no_mlflow, experiment="maintidoc-l3-scenarios")

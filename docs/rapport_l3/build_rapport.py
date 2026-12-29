@@ -58,7 +58,7 @@ def load():
          "syn": json.load(open(L / "synthese_agent.json")), "syn1": json.load(open(L / "premier_passage" / "synthese_agent.json"))}
     bench = list(csv.DictReader(open(ROOT / "eval" / "benchmark_outils.csv", encoding="utf-8")))
     d["vlm"] = [r for r in bench if "VLM" in r["Composant"]]
-    col = ROOT / "eval" / "resultats" / "l3_colab_bf16" / "synthese_agent.json"
+    col = ROOT / "eval" / "resultats" / "l3_vlm" / "benchmark_vlm.json"
     d["colab"] = json.load(open(col)) if col.exists() else None
     tests = ROOT / "eval" / "resultats" / "l3" / "tests_resultat.txt"
     d["tests"] = tests.read_text().strip() if tests.exists() else "pytest tests/ : résultat non enregistré"
@@ -75,7 +75,7 @@ def rapport(d):
         def mark(x): return '<span class="ok">OK</span>' if x["statut_ok"] == "1" and x["citations_ok"] == "1" and x["outils_ok"] == "1" else '<span class="ko">écart</span>'
         scen.append([r["scenario_id"], r["type_scenario"], r["utilisateur"], r["statut_attendu"], a["statut_obtenu"], mark(a), r["statut_obtenu"], mark(r), r["latence_s"]])
     vlm_rows = [[r["Option"], r["Qualité"], r["Temps"], r["Mémoire"], r["Licence"], r["Décision"]] for r in d["vlm"]]
-    draft = not (vlm_rows and d["colab"])
+    draft = not (vlm_rows and d["colab"] and any(not c.get('echec') for c in d['colab']))
     p = []
     p.append(f"""<div class="cover"><div>EMSI — IA générative multimodale, EMSI-2026 — Encadrante : Mme Mariam CHERRABI</div><br><br>
 <h1>MAINTiDOC</h1><div class="sub">Assistant agentique multimodal de documentation de maintenance<br>Livrable 3 — RAG agentique : génération sourcée, LangGraph, MCP, validation humaine</div>
@@ -160,10 +160,14 @@ Le livrable 3 ajoute au-dessus : une <b>génération sourcée</b> dont les citat
     else:
         bench_html = '<div class="note">Mesures GPU (Colab) non encore intégrées.</div>'
     p.append(f"""<h1>7. Benchmarks</h1>
-<p><b>Inférence du VLM</b> (Qwen2.5-VL-7B-Instruct, modèle imposé, non remplacé). Deux configurations comparées sur Colab (GPU T4) avec les mêmes 15 scénarios, sur quatre critères : qualité (statuts, citations, outils), temps (latence médiane/p95), mémoire (pic GPU, <code>nvidia-smi</code> toutes les 0,5 s), licence. Script : <code>scripts/benchmark_vlm.py</code> ; résultats : <code>eval/benchmark_outils.csv</code>.</p>{bench_html}
+<p><b>Inférence du VLM</b> (Qwen2.5-VL-7B-Instruct, modèle imposé, non remplacé). Trois configurations (int4, int8, fp16) comparées sur Colab (GPU T4) avec les mêmes 15 scénarios, sur quatre critères : qualité (statuts, citations, outils), temps (latence médiane/p95), mémoire (pic GPU, <code>nvidia-smi</code> toutes les 0,5 s), licence. Script : <code>scripts/benchmark_vlm.py</code> ; résultats : <code>eval/benchmark_outils.csv</code>.</p>{bench_html}
 <p><b>Chaîne locale (CPU, backend extractif).</b> Latence par demande sur les 15 scénarios : médiane <b>{s['latence_mediane_s']} s</b>, p95 <b>{s['latence_p95_s']} s</b> ; appels d'outils par demande : moyenne <b>{s['appels_outils_par_demande_moyenne']}</b>, maximum {s['appels_outils_max']}. Ces temps excluent le VLM et n'ont aucune valeur pour la latence réelle d'un modèle de 7 milliards de paramètres.</p>""")
     if colab:
-        p.append(f"""<p><b>Agent complet sur Colab</b> (Qwen2.5-VL, BGE-M3, SigLIP 2) : statuts corrects {colab['taux_statuts_corrects']}, citations conformes {colab['taux_citations_valides']}, outils corrects {colab['taux_outils_corrects']}, latence médiane {colab['latence_mediane_s']} s, p95 {colab['latence_p95_s']} s, échecs de sécurité {colab['echecs_securite']}.</p>""")
+        for c in colab:
+            if c.get("echec"):
+                p.append(f"<p><b>{c['config']}</b> : exécution en échec sur T4 — <code>{esc(c['echec'])}</code> (consigné dans le tableau ci-dessus).</p>")
+            else:
+                p.append(f"<p><b>Agent complet, {c['config']}</b> (Qwen2.5-VL, BGE-M3, SigLIP 2, 15 scénarios) : statuts corrects {c['taux_statuts_corrects']}, citations conformes {c['taux_citations_valides']}, outils corrects {c['taux_outils_corrects']}, latence médiane {c['latence_mediane_s']} s, p95 {c['latence_p95_s']} s, échecs de sécurité {c['echecs_securite']}.</p>")
     # 8
     p.append(f"""<h1 style="page-break-before:always">8. Évaluation sur 15 scénarios, échecs analysés et bonus</h1>
 <p><b>Protocole.</b> 15 scénarios (<code>eval/scenarios_test.csv</code>) : simples, photos, image ambiguë, modèle manquant, contradiction, accès refusé (documents et MCP), tickets (approuvé, refusé, modifié), injections, hors périmètre. Le script joue l'humain pour l'approbation. Une ligne = <b>OK</b> si statut, citations (non vides ⇒ incluses dans les attendues) et outils sont conformes.</p>

@@ -50,7 +50,7 @@ class QwenVLBackend:
     name = "Qwen2.5-VL-7B-Instruct"
     last_retrieved: list = []
 
-    def __init__(self, model_id: str = "Qwen/Qwen2.5-VL-7B-Instruct", dtype: str = "bfloat16", quantization: str | None = None,
+    def __init__(self, model_id: str = "Qwen/Qwen2.5-VL-7B-Instruct", dtype: str = "float16", quantization: str | None = None,
                  max_new_tokens: int = 512, revision: str | None = None):
         import torch
         from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
@@ -58,12 +58,12 @@ class QwenVLBackend:
         qargs = {}
         if quantization in ("int4", "int8"):
             from transformers import BitsAndBytesConfig
-            qargs["quantization_config"] = (BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
+            qargs["quantization_config"] = (BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16)
                                             if quantization == "int4" else BitsAndBytesConfig(load_in_8bit=True))
         self.max_new_tokens = max_new_tokens
-        self.processor = AutoProcessor.from_pretrained(model_id, **kw)
+        self.processor = AutoProcessor.from_pretrained(model_id, max_pixels=512 * 28 * 28, **kw)   # borne la mémoire des images
         self.model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-            model_id, torch_dtype=getattr(torch, dtype), device_map="auto", **qargs, **kw)
+            model_id, dtype=getattr(torch, dtype), device_map="auto", **qargs, **kw)
         self.name = f"{model_id}|{dtype}|{quantization or 'none'}"
 
     def complete(self, task, system, user, images=None, ctx=None) -> str:

@@ -1,13 +1,13 @@
 """Benchmark d'inférence du VLM (Qwen2.5-VL-7B-Instruct) : plusieurs configurations de précision/quantification. À lancer sur GPU (Colab T4).
 Pour chaque configuration : exécute les 15 scénarios via scripts/evaluer_agent.py --backend qwen, relève latences médiane/p95 et pic de
 mémoire GPU (nvidia-smi échantillonné toutes les 0,5 s), puis ajoute les lignes à eval/benchmark_outils.csv.
-Usage : python scripts/benchmark_vlm.py --configs bf16 int4 --embedding bge-m3 --encoder siglip2"""
+Usage : python scripts/benchmark_vlm.py --configs int4 int8 fp16 --embedding bge-m3 --encoder siglip2"""
 import argparse, csv, json, subprocess, sys, threading, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COLS = ["Composant", "Option", "Qualité", "Temps", "Mémoire", "Licence", "Décision"]
-LICENCES = {"bf16": "Apache-2.0 (modèle, à confirmer sur la fiche Hugging Face)", "int4": "Apache-2.0 (modèle) + MIT (bitsandbytes)",
+LICENCES = {"fp16": "Apache-2.0 (modèle, à confirmer sur la fiche Hugging Face)", "bf16": "Apache-2.0 (modèle, à confirmer sur la fiche Hugging Face)", "int4": "Apache-2.0 (modèle) + MIT (bitsandbytes)",
             "int8": "Apache-2.0 (modèle) + MIT (bitsandbytes)"}
 
 
@@ -22,7 +22,7 @@ def gpu_used_mb() -> int:
 def run(cfg: str, args) -> dict:
     out = ROOT / "eval" / "resultats" / "l3_vlm" / cfg
     cmd = [sys.executable, str(ROOT / "scripts" / "evaluer_agent.py"), "--backend", "qwen", "--embedding", args.embedding,
-           "--encoder", args.encoder, "--out", str(out), "--no-mlflow"] + ([] if cfg == "bf16" else ["--vlm-quantization", cfg])
+           "--encoder", args.encoder, "--out", str(out), "--no-mlflow"] + ([] if cfg in ("fp16", "bf16") else ["--vlm-quantization", cfg])
     peak, stop = [0], threading.Event()
 
     def sample():
@@ -33,8 +33,9 @@ def run(cfg: str, args) -> dict:
     proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     total = time.time() - t0
     stop.set(); th.join()
-    if proc.returncode != 0:
-        raise SystemExit(f"échec {cfg}:\n{proc.stderr[-2000:]}")
+    if proc.returncode != 0:      # échec mesuré (ex. mémoire GPU insuffisante) : on le consigne, on ne l'efface pas
+        last = [l for l in proc.stderr.strip().splitlines() if l.strip()][-1:] or ["erreur inconnue"]
+        return {"config": cfg, "echec": last[0][:200], "duree_totale_s": round(total, 1), "gpu_pic_mb": peak[0]}
     s = json.loads((out / "synthese_agent.json").read_text(encoding="utf-8"))
     s.update(config=cfg, duree_totale_s=round(total, 1), gpu_pic_mb=peak[0])
     return s
@@ -42,7 +43,7 @@ def run(cfg: str, args) -> dict:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--configs", nargs="+", default=["bf16", "int4"])
+    ap.add_argument("--configs", nargs="+", default=["int4", "int8", "fp16"])
     ap.add_argument("--embedding", default="bge-m3")
     ap.add_argument("--encoder", default="siglip2")
     ap.add_argument("--csv", default=str(ROOT / "eval" / "benchmark_outils.csv"))
@@ -53,6 +54,11 @@ def main():
     with Path(args.csv).open("a", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLS)
         for r in res:
+            if r.get('echec'):
+                w.writerow({'Composant': 'VLM de génération (Qwen2.5-VL-7B-Instruct)', 'Option': r['config'], 'Qualité': 'non mesurable : exécution en échec',
+                            'Temps': f"échec après {r['duree_totale_s']} s", 'Mémoire': f"GPU pic {r['gpu_pic_mb']} Mo avant l'échec",
+                            'Licence': LICENCES.get(r['config'], 'voir fiche modèle'), 'Décision': 'Écartée sur T4 : ' + r['echec']})
+                continue
             w.writerow({"Composant": "VLM de génération (Qwen2.5-VL-7B-Instruct)", "Option": r["config"],
                         "Qualité": f"statuts corrects={r['taux_statuts_corrects']} ; citations conformes={r['taux_citations_valides']} ; outils corrects={r['taux_outils_corrects']} (15 scénarios)",
                         "Temps": f"médiane {r['latence_mediane_s']} s ; p95 {r['latence_p95_s']} s ; total {r['duree_totale_s']} s",
