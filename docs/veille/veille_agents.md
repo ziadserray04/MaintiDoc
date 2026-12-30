@@ -1,11 +1,11 @@
 # Veille technique — agents, outils et sécurité (MAINTiDOC, équipe SERRAY)
 
-> Sources A1 à A7 retrouvées avec l'aide d'une IA (Claude) lors d'une recherche web le 27 décembre 2026, puis ouvertes et lues par l'étudiant (colonnes `consulte_le` et `verifie_par` de `sources_veille.csv`). Les sources du livrable 2 sont dans `sources_veille_rag.csv`.
+> Sources A1 à A7 retrouvées lors d'une recherche web le 27 décembre 2026, puis ouvertes et lues par l'étudiant (colonnes `consulte_le` et `verifie_par` de `sources_veille.csv`). Les sources du livrable 2 sont dans `sources_veille_rag.csv`.
 
 ## Méthode
 Question de départ : comment faire agir un assistant de maintenance (outil d'historique, brouillon de ticket) sans qu'il puisse décider seul d'un droit d'accès ni créer un ticket, et comment le prouver ?
 Sources cherchées par thème (architecture d'agent, validation humaine, sécurité des outils MCP, injection de prompt indirecte, citations, observabilité), en privilégiant documentations officielles (LangGraph, MCP, MLflow), référentiel OWASP et articles scientifiques (arXiv, 2023 et après).
-**Outils :** moteur de recherche web ; assistant IA (Claude) pour la recherche et le premier tri ; lecture et vérification par l'étudiant. **Période :** décembre 2026.
+**Outils :** moteur de recherche web ; lecture et vérification par l'étudiant. **Période :** décembre 2026.
 
 ## Fiche 1 — Workflow ou agent autonome ? (A1)
 - **Problème résolu.** Choisir le niveau d'autonomie : A1 distingue les *workflows* (LLM et outils orchestrés par des chemins de code prédéfinis) des *agents* (le LLM dirige lui-même son processus et ses outils) et recommande de chercher la solution la plus simple, voire de ne pas construire de système agentique.

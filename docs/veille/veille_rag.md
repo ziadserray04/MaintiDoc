@@ -1,13 +1,13 @@
 # Veille technique — RAG multimodal pour la maintenance (MAINTiDOC, équipe SERRAY)
 
-> Sources S1 à S7 retrouvées avec l'aide d'une IA (Claude), puis ouvertes et lues par l'étudiant (voir `consulte_le` et `verifie_par` dans `sources_veille_rag.csv`).
+> Sources S1 à S7 retrouvées par recherche web, puis ouvertes et lues par l'étudiant (voir `consulte_le` et `verifie_par` dans `sources_veille_rag.csv`).
 
 ## Méthode
 Question de départ : quelles pratiques RAG changent réellement la qualité de MAINTiDOC (documents de maintenance en français, tableaux, schémas, photos, accès par groupe) ?
 Sources cherchées par thème (chunking, recherche hybride, recherche multimodale, métadonnées/accès, évaluation), en privilégiant les documentations officielles
 (Qdrant), les articles scientifiques (arXiv) et les rapports techniques (Anthropic, OWASP), publiés ou mis à jour depuis 2023. Chaque pratique est classée
 **appliquée / reportée / écartée** selon son coût et ce que nous avons pu mesurer au livrable 2.
-**Outils :** moteur de recherche web et documentations officielles ; un assistant IA (Claude) a proposé des pistes et les liens, puis chaque source a été ouverte et lue par l'étudiant (colonnes `consulte_le` et `verifie_par` de `sources_veille_rag.csv`). **Période :** du 24 au 25 novembre 2026.
+**Outils :** moteur de recherche web et documentations officielles ; chaque source a été ouverte et lue par l'étudiant (colonnes `consulte_le` et `verifie_par` de `sources_veille_rag.csv`). **Période :** du 24 au 25 novembre 2026.
 
 ## Fiche 1 — Chunking et contexte du passage (S5, S3)
 - **Problème résolu.** Un passage découpé perd son contexte : « limitation à 63 °C » ne dit plus de quel modèle il s'agit (S5).

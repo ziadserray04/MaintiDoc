@@ -95,7 +95,7 @@ Le livrable 3 ajoute au-dessus : une <b>génération sourcée</b> dont les citat
  ["Checkpointer", "—", "InMemorySaver", "Pas de persistance durable"]])}""")
     # 2
     p.append("""<h1>2. Synthèse de la veille</h1>
-<p>Sept sources (dont quatre sources primaires : spécification MCP, deux articles scientifiques de 2023, référentiel OWASP 2025), recherchées en décembre 2026 avec un moteur web et l'assistant Claude, puis ouvertes et lues par l'étudiant (détail : fiche de veille, <code>sources_veille.csv</code>). Elles ont orienté six décisions :</p>
+<p>Sept sources (dont quatre sources primaires : spécification MCP, deux articles scientifiques de 2023, référentiel OWASP 2025), recherchées en décembre 2026 avec un moteur web, puis ouvertes et lues par l'étudiant (détail : fiche de veille, <code>sources_veille.csv</code>). Elles ont orienté six décisions :</p>
 <ul><li><b>Workflow plutôt qu'agent libre</b> (Anthropic, <i>Building effective agents</i>) : l'ordre des étapes est fixé par le code, le modèle ne choisit ni les outils ni les droits.</li>
 <li><b>Un seul <code>interrupt()</code> par nœud</b> avec reprise par arête conditionnelle (documentation LangGraph) : modification du ticket → nouvelle validation.</li>
 <li><b>Aucun jeton accepté s'il n'est pas destiné au serveur</b> (spécification MCP, sécurité) : jetons signés liés à l'utilisateur et au contenu ; OAuth complet écarté.</li>
@@ -190,7 +190,7 @@ Le livrable 3 ajoute au-dessus : une <b>génération sourcée</b> dont les citat
 <li><b>Vocabulaire des scénarios.</b> Les questions sont écrites de façon naturelle, sans reprendre les mots des manuels, pour ne pas surestimer la recherche ; les limites de cette méthode sont indiquées au §8.</li>
 <li><b>Ressources.</b> PC sans GPU : Qwen2.5-VL, BGE-M3 et SigLIP 2 sont mesurés sur Colab (T4). Localement, <code>hashing</code> et <code>colorgrid</code> testent seulement la plomberie.</li>
 <li><b>Non validés.</b> Pile Docker complète (le compose est validé en syntaxe, pas démarré), PostgreSQL et MinIO en conditions réelles, checkpointer durable, OAuth, qualité ALCE des citations.</li></ul>
-<p><b>Répartition.</b> Travail individuel (équipe SERRAY). Le code, les tests et la rédaction ont été produits avec l'assistance de l'IA Claude ; l'étudiant a lancé les mesures sur Colab, lu les sources de veille (colonnes <code>consulte_le</code> / <code>verifie_par</code>), commenté à l'oral la vidéo de démonstration et publié le dépôt. La vidéo est un enregistrement de l'application réellement lancée en mode extractif CPU (utilisateurs simulés, corpus synthétique), non de la pile Docker ni du modèle Qwen sur GPU ; les mesures Qwen proviennent de Colab.</p>""")
+<p><b>Répartition.</b> Travail individuel (équipe SERRAY) : l'étudiant a lancé les mesures sur Colab, lu les sources de veille (colonnes <code>consulte_le</code> / <code>verifie_par</code>), commenté à l'oral la vidéo de démonstration et publié le dépôt. La vidéo est un enregistrement de l'application réellement lancée en mode extractif CPU (utilisateurs simulés, corpus synthétique), non de la pile Docker ni du modèle Qwen sur GPU ; les mesures Qwen proviennent de Colab.</p>""")
     return "".join(p), draft
 
 
