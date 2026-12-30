@@ -190,7 +190,7 @@ Le livrable 3 ajoute au-dessus : une <b>génération sourcée</b> dont les citat
 <li><b>Vocabulaire des scénarios.</b> Les questions sont écrites de façon naturelle, sans reprendre les mots des manuels, pour ne pas surestimer la recherche ; les limites de cette méthode sont indiquées au §8.</li>
 <li><b>Ressources.</b> PC sans GPU : Qwen2.5-VL, BGE-M3 et SigLIP 2 sont mesurés sur Colab (T4). Localement, <code>hashing</code> et <code>colorgrid</code> testent seulement la plomberie.</li>
 <li><b>Non validés.</b> Pile Docker complète (le compose est validé en syntaxe, pas démarré), PostgreSQL et MinIO en conditions réelles, checkpointer durable, OAuth, qualité ALCE des citations.</li></ul>
-<p><b>Répartition.</b> Travail individuel (équipe SERRAY). Le code, les tests et la rédaction ont été produits avec l'assistance de l'IA Claude ; l'étudiant a lancé les mesures sur Colab, lu les sources de veille (colonnes <code>consulte_le</code> / <code>verifie_par</code>), enregistré la démonstration et publié le dépôt.</p>""")
+<p><b>Répartition.</b> Travail individuel (équipe SERRAY). Le code, les tests et la rédaction ont été produits avec l'assistance de l'IA Claude ; l'étudiant a lancé les mesures sur Colab, lu les sources de veille (colonnes <code>consulte_le</code> / <code>verifie_par</code>), commenté à l'oral la vidéo de démonstration et publié le dépôt. La vidéo est un enregistrement de l'application réellement lancée en mode extractif CPU (utilisateurs simulés, corpus synthétique), non de la pile Docker ni du modèle Qwen sur GPU ; les mesures Qwen proviennent de Colab.</p>""")
     return "".join(p), draft
 
 
