@@ -1,0 +1,40 @@
+{
+  "scenario": "S05",
+  "question": "À partir de quelle température le HN-S8 réduit-il sa puissance ?",
+  "sortie": {
+    "status": "answered",
+    "answer": "63 °C",
+    "citations": [
+      {
+        "document_id": "manuel_hns8_v2",
+        "page": 4,
+        "element_id": "table_4_1_r10"
+      },
+      {
+        "document_id": "manuel_hns8_v2",
+        "page": 7,
+        "element_id": "p7_c3"
+      },
+      {
+        "document_id": "manuel_hns8_v2",
+        "page": 6,
+        "element_id": "table_6_1_r1"
+      }
+    ],
+    "tool_sources": [],
+    "uncertainties": [],
+    "clarification_question": null,
+    "proposed_action": null,
+    "photo_observations": [],
+    "hypotheses": []
+  },
+  "outils": [],
+  "noeuds": [
+    "verifier_acces",
+    "analyser_demande",
+    "rechercher",
+    "consulter_historique",
+    "construire_reponse",
+    "finaliser"
+  ]
+}

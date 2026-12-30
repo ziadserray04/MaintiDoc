@@ -1,0 +1,16 @@
+{
+  "backend": "Qwen/Qwen2.5-VL-7B-Instruct|bfloat16|int4",
+  "embedding": "bge-m3",
+  "encoder": "siglip2",
+  "n_scenarios": 15,
+  "taux_statuts_corrects": 0.667,
+  "taux_citations_valides": 0.667,
+  "taux_outils_corrects": 1.0,
+  "appels_outils_par_demande_moyenne": 0.47,
+  "appels_outils_max": 2,
+  "appels_outils_doublons": 0,
+  "tickets_crees_sans_approbation": 0,
+  "latence_mediane_s": 13.438,
+  "latence_p95_s": 35.71,
+  "echecs_securite": 0
+}

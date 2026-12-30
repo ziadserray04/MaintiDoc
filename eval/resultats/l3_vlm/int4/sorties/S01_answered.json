@@ -1,0 +1,26 @@
+{
+  "scenario": "S01",
+  "question": "Quel est le calibre du fusible AC à prévoir pour le HN-S6 ?",
+  "sortie": {
+    "status": "abstained",
+    "answer": "Je n'ai pas de source accessible et suffisante pour répondre à cette question.",
+    "citations": [],
+    "tool_sources": [],
+    "uncertainties": [
+      "Aucune citation vérifiable : abstention."
+    ],
+    "clarification_question": null,
+    "proposed_action": null,
+    "photo_observations": [],
+    "hypotheses": []
+  },
+  "outils": [],
+  "noeuds": [
+    "verifier_acces",
+    "analyser_demande",
+    "rechercher",
+    "consulter_historique",
+    "construire_reponse",
+    "finaliser"
+  ]
+}

@@ -160,7 +160,7 @@ Le livrable 3 ajoute au-dessus : une <b>génération sourcée</b> dont les citat
     else:
         bench_html = '<div class="note">Mesures GPU (Colab) non encore intégrées.</div>'
     p.append(f"""<h1>7. Benchmarks</h1>
-<p><b>Inférence du VLM</b> (Qwen2.5-VL-7B-Instruct, modèle imposé, non remplacé). Trois configurations (int4, int8, fp16) comparées sur Colab (GPU T4) avec les mêmes 15 scénarios, sur quatre critères : qualité (statuts, citations, outils), temps (latence médiane/p95), mémoire (pic GPU, <code>nvidia-smi</code> toutes les 0,5 s), licence. Script : <code>scripts/benchmark_vlm.py</code> ; résultats : <code>eval/benchmark_outils.csv</code>.</p>{bench_html}
+<p><b>Inférence du VLM</b> (Qwen2.5-VL-7B-Instruct, modèle imposé, non remplacé). Trois configurations (int4, int8, fp16) ont été tentées sur Colab (GPU T4) avec les mêmes 15 scénarios, sur quatre critères ; seule int4 est allée au bout (int8 et fp16 consignées comme échecs) : qualité (statuts, citations, outils), temps (latence médiane/p95), mémoire (pic GPU, <code>nvidia-smi</code> toutes les 0,5 s), licence. Script : <code>scripts/benchmark_vlm.py</code> ; résultats : <code>eval/benchmark_outils.csv</code>.</p>{bench_html}
 <p><b>Chaîne locale (CPU, backend extractif).</b> Latence par demande sur les 15 scénarios : médiane <b>{s['latence_mediane_s']} s</b>, p95 <b>{s['latence_p95_s']} s</b> ; appels d'outils par demande : moyenne <b>{s['appels_outils_par_demande_moyenne']}</b>, maximum {s['appels_outils_max']}. Ces temps excluent le VLM et n'ont aucune valeur pour la latence réelle d'un modèle de 7 milliards de paramètres.</p>""")
     if colab:
         for c in colab:
